@@ -89,7 +89,7 @@ AWS/
 │   ├── 14b-aws-lambda-part-2-and-3.md
 │   └── images/
 │       └── <note-name>/     ← screenshots and diagrams for each note
-└── PDF/                     ← original source PDFs
+└── pdfs/                    ← original source PDFs
 ```
 
 ## 💡 How to use these notes
