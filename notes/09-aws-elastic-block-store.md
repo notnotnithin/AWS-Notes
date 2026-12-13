@@ -58,7 +58,7 @@ In AWS, the most common disk for EC2 is **Amazon EBS**. So:
 
 You already configured EBS when launching EC2 (the **Configure storage** step):
 
-![EC2 Configure Storage – root volume (disk) and file systems](images/09-aws-elastic-block-store/img-003.png)
+![EC2 Configure Storage – root volume (disk) and file systems](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/09-aws-elastic-block-store/img-003.png)
 
 ---
 
@@ -73,7 +73,7 @@ EC2 instance ──► Attached EBS volumes ──► Application files → EBS 
                       └──► Logs                → EBS volume 3
 ```
 
-![EC2 instance with root volume, app-files volume and logs volume](images/09-aws-elastic-block-store/diagram-005.png)
+![EC2 instance with root volume, app-files volume and logs volume](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/09-aws-elastic-block-store/diagram-005.png)
 
 > 💡 Keeping data on a **separate volume** from the OS is good practice: you can resize, snapshot or move it to another instance on its own.
 
@@ -92,7 +92,7 @@ An EBS volume can be backed by either:
 | ✅ Good for: **large sequential** reads/writes (big log files, backups, streaming) | ✅ Good for: **random** reads/writes, **low-latency** workloads |
 | ❌ Bad for: **random small** reads/writes and very low-latency workloads, because the head keeps moving | ❌ Bad for: very large, low-cost archival storage, because it's more expensive than HDD |
 
-![HDD platter with tracks and sectors](images/09-aws-elastic-block-store/diagram-008.png)
+![HDD platter with tracks and sectors](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/09-aws-elastic-block-store/diagram-008.png)
 
 **Two terms to know:**
 
@@ -103,7 +103,7 @@ An EBS volume can be backed by either:
 
 ## EBS volume types
 
-![Create volume – volume type options gp3, gp2, io1, io2, sc1, st1, magnetic](images/09-aws-elastic-block-store/img-004.png)
+![Create volume – volume type options gp3, gp2, io1, io2, sc1, st1, magnetic](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/09-aws-elastic-block-store/img-004.png)
 
 | Type | Media | Use |
 |---|---|---|
@@ -129,7 +129,7 @@ An EBS volume can be backed by either:
 
 > ⚠️ **An EC2 instance can attach an EBS volume only if both are in the same AZ.**
 
-![EC2 in AZ-1 can attach an EBS volume in AZ-1 but not one in AZ-2](images/09-aws-elastic-block-store/diagram-009.png)
+![EC2 in AZ-1 can attach an EBS volume in AZ-1 but not one in AZ-2](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/09-aws-elastic-block-store/diagram-009.png)
 
 > To move a volume to another AZ: take a **snapshot** → create a new volume from the snapshot in the target AZ.
 
@@ -139,12 +139,12 @@ Attaching an EBS volume to an EC2 instance means the **OS running inside the ins
 
 **Volumes → select the new volume → Actions → Attach volume**
 
-![Volumes list – Actions → Attach volume](images/09-aws-elastic-block-store/img-005.png)
+![Volumes list – Actions → Attach volume](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/09-aws-elastic-block-store/img-005.png)
 
 - **Instance:** select the instance to attach this volume to (only instances in the **same AZ** are listed).
 - **Device name:** e.g. `/dev/sdf`. This exposes the volume to the instance under that name, a bit like a **reference name** for the volume. On modern Nitro instances, Linux shows it as an NVMe device such as `/dev/nvme1n1` or `/dev/nvme2n1`.
 
-![Attach volume – instance and device name](images/09-aws-elastic-block-store/img-006.png)
+![Attach volume – instance and device name](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/09-aws-elastic-block-store/img-006.png)
 
 #### But a raw block device isn't usable yet
 
@@ -185,7 +185,7 @@ ssh -i ~/.ssh/my-ec2-key.pem ec2-user@13.206.221.46
 lsblk
 ```
 
-![lsblk – nvme0n1 (8G root, mounted at /) and nvme2n1 (17G, no mountpoint)](images/09-aws-elastic-block-store/img-007.png)
+![lsblk – nvme0n1 (8G root, mounted at /) and nvme2n1 (17G, no mountpoint)](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/09-aws-elastic-block-store/img-007.png)
 
 `nvme0n1` is the 8 GB root disk (mounted at `/`). **`nvme2n1` (17 GB) is the new volume, with no mount point yet.**
 
@@ -196,7 +196,7 @@ sudo file -s /dev/nvme2n1
 # Output "/dev/nvme2n1: data" means NO file system yet (raw disk)
 ```
 
-![file -s shows 'data' = no filesystem](images/09-aws-elastic-block-store/img-008.png)
+![file -s shows 'data' = no filesystem](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/09-aws-elastic-block-store/img-008.png)
 
 > ⚠️ Only create a file system on an **empty** volume. Running `mkfs` on a volume with data **erases it**.
 
@@ -210,7 +210,7 @@ sudo file -s /dev/nvme2n1
 # → SGI XFS filesystem data ...
 ```
 
-![mkfs -t xfs, then file -s shows XFS filesystem](images/09-aws-elastic-block-store/img-009.png)
+![mkfs -t xfs, then file -s shows XFS filesystem](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/09-aws-elastic-block-store/img-009.png)
 
 ### Step 4 – Mount it
 
@@ -243,7 +243,7 @@ sudo mount /dev/nvme2n1 /data
 lsblk          # nvme2n1 now shows MOUNTPOINT /data
 ```
 
-![lsblk shows nvme2n1 mounted at /data](images/09-aws-elastic-block-store/img-010.png)
+![lsblk shows nvme2n1 mounted at /data](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/09-aws-elastic-block-store/img-010.png)
 
 ### Step 5 – Test it
 
@@ -252,7 +252,7 @@ echo "Hello" | sudo tee /data/demo.txt   # should land on the NEW EBS volume
 echo "Hello" | sudo tee demo.txt         # (in /home/ec2-user) lands on the ROOT EBS volume
 ```
 
-![Writing demo.txt to /data and to home directory](images/09-aws-elastic-block-store/img-011.png)
+![Writing demo.txt to /data and to home directory](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/09-aws-elastic-block-store/img-011.png)
 
 Check where each file lives:
 
@@ -262,7 +262,7 @@ df -h demo.txt         # → /dev/nvme0n1p1 mounted on /     (root volume)
 df -h /data/demo.txt   # → /dev/nvme2n1   mounted on /data (new volume)
 ```
 
-![df -h shows demo.txt on root volume and /data/demo.txt on nvme2n1](images/09-aws-elastic-block-store/img-012.png)
+![df -h shows demo.txt on root volume and /data/demo.txt on nvme2n1](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/09-aws-elastic-block-store/img-012.png)
 
 #### Make the mount survive a reboot
 

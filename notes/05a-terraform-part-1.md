@@ -72,7 +72,7 @@ AttachInternetGatewayToVPC();
 
 ## Terraform architecture
 
-![Terraform architecture: config files → Terraform Core → provider plugins → SDK → cloud APIs → resources](images/05a-terraform-part-1/diagram-006.png)
+![Terraform architecture: config files → Terraform Core → provider plugins → SDK → cloud APIs → resources](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/05a-terraform-part-1/diagram-006.png)
 
 ### 1. Configuration files (`.tf`)
 
@@ -97,7 +97,7 @@ Terraform Core does the following:
 
 ### 3. Provider plugin interface and provider plugins
 
-![Provider plugin interface with Azure, Google and AWS provider plugins](images/05a-terraform-part-1/diagram-004.png)
+![Provider plugin interface with Azure, Google and AWS provider plugins](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/05a-terraform-part-1/diagram-004.png)
 
 - **Terraform Core knows nothing about AWS, Azure or Google.** It only talks to a **provider plugin interface**, roughly like this:
 
@@ -148,7 +148,7 @@ block_type "label1" "label2" {
 
 The language is called **HCL (HashiCorp Configuration Language)**. There are several block types. This note covers the ones needed to automate the VPC you built manually in [Networking Part 2](04b-aws-networking-part-2.md):
 
-![Target VPC infrastructure to automate](images/05a-terraform-part-1/img-001.png)
+![Target VPC infrastructure to automate](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/05a-terraform-part-1/img-001.png)
 
 ### 1. `terraform` block
 
@@ -168,7 +168,7 @@ terraform {
 }
 ```
 
-![terraform block explained against the architecture](images/05a-terraform-part-1/diagram-007.png)
+![terraform block explained against the architecture](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/05a-terraform-part-1/diagram-007.png)
 
 - `required_version` → the **Terraform Core** version (the provider plugin interface is part of Core).
 - `required_providers` → which **provider plugin** to download. The **AWS SDK is embedded inside the provider plugin**.
@@ -237,7 +237,7 @@ You might wonder:
 
 The left-hand menu lists every resource type (`aws_subnet`, `aws_route_table`, `aws_security_group`, `aws_vpc`, …). Select one:
 
-![Terraform Registry – list of AWS resources](images/05a-terraform-part-1/img-002.png)
+![Terraform Registry – list of AWS resources](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/05a-terraform-part-1/img-002.png)
 
 The resource page shows you:
 

@@ -26,9 +26,9 @@
 
 When you launch an EC2 instance, you'll notice that most of the **network details are set to defaults**:
 
-![Launch an instance](images/04a-aws-networking-part-1/img-001.png)
+![Launch an instance](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/04a-aws-networking-part-1/img-001.png)
 
-![Network settings: default VPC, default subnet, create security group, SSH from 0.0.0.0/0](images/04a-aws-networking-part-1/img-002.png)
+![Network settings: default VPC, default subnet, create security group, SSH from 0.0.0.0/0](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/04a-aws-networking-part-1/img-002.png)
 
 - The **default VPC** is selected.
 - The **default subnet** is selected.
@@ -49,14 +49,14 @@ So let's first cover the networking fundamentals, then map them to AWS in [Part 
 - Inside a network, hosts are connected through a **switch**.
 - **Two different networks** talk to each other using **routers**.
 
-![Network 1 and Network 2 connected via routers](images/04a-aws-networking-part-1/diagram-001.png)
+![Network 1 and Network 2 connected via routers](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/04a-aws-networking-part-1/diagram-001.png)
 
 Suppose a packet needs to travel from **Network 1** to **Network 2**:
 
 - **No single router** knows the full path from Network 1 to Network 2.
 - Each router only knows the **next hop**, and this information is stored in its **routing table**.
 
-![Each router has a routing table with destination and next hop](images/04a-aws-networking-part-1/diagram-002.png)
+![Each router has a routing table with destination and next hop](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/04a-aws-networking-part-1/diagram-002.png)
 
 | Router | Destination | Next hop |
 |---|---|---|
@@ -109,7 +109,7 @@ Even so, around **99%** of the addresses you see day to day are **IPv4**. If IPv
 | **172.16.0.0/12** | Leftmost **12** bits fixed | 172.16.0.0 | 172.31.255.255 | 2²⁰ ≈ **1 million** |
 | **192.168.0.0/16** | Leftmost **16** bits fixed | 192.168.0.0 | 192.168.255.255 | 2¹⁶ = **65,536** |
 
-![Private IP ranges in binary showing fixed bits](images/04a-aws-networking-part-1/diagram-005.png)
+![Private IP ranges in binary showing fixed bits](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/04a-aws-networking-part-1/diagram-005.png)
 
 ### CIDR (Classless Inter-Domain Routing) notation
 
@@ -130,7 +130,7 @@ Number of IPs in a CIDR block = 2^(32 − prefix)
 1. **No public router on the internet forwards packets to these addresses.** The internet behaves as if they don't exist.
 2. **Anyone can use them at the same time without conflict.** Home A and Home B can both use `192.168.1.0`, because those addresses never appear on the public internet.
 
-![Home A and Home B both use 192.168.1.0](images/04a-aws-networking-part-1/diagram-004.png)
+![Home A and Home B both use 192.168.1.0](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/04a-aws-networking-part-1/diagram-004.png)
 
 The next question: **how does a private host reach the internet?** Through **NAT**.
 
@@ -149,7 +149,7 @@ The next question: **how does a private host reach the internet?** Through **NAT
    - Records the mapping in its **translation (mapping) table**: `52.10.20.30:40001 ↔ 10.0.1.10:54321`
 3. Using its **routing table** (`8.8.8.8 → Internet Gateway`), it forwards the packet to the **Internet Gateway**, which sends it to the internet.
 
-![Outbound NAT – source IP and port change from private to NAT's public IP](images/04a-aws-networking-part-1/diagram-007.png)
+![Outbound NAT – source IP and port change from private to NAT's public IP](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/04a-aws-networking-part-1/diagram-007.png)
 
 > Notice that the **source IP and port changed** from the host's private IP/port to the NAT's public IP/port. Google only ever sees `52.10.20.30`.
 
@@ -160,7 +160,7 @@ The next question: **how does a private host reach the internet?** Through **NAT
 3. The NAT **looks up its translation table**, finds `40001 → 10.0.1.10:54321`, and **rewrites the destination** IP and port.
 4. The packet is delivered to **Host1**.
 
-![Inbound NAT – lookup in translation table and rewrite destination](images/04a-aws-networking-part-1/stitch-nat-return.png)
+![Inbound NAT – lookup in translation table and rewrite destination](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/04a-aws-networking-part-1/stitch-nat-return.png)
 
 > 💡 This is why **thousands of private devices can share one public IP**: the port numbers keep their conversations apart. It's also why NAT allows **outbound-initiated** traffic only. An unknown inbound packet has no mapping-table entry, so it's dropped.
 
@@ -203,7 +203,7 @@ Each host that needs an IP gets one from the CIDR range: `192.168.0.1`, `192.168
 
 ### Step 3 – Hosts are connected via a switch
 
-![Hosts 192.168.0.1–3 connected to a switch](images/04a-aws-networking-part-1/diagram-010.png)
+![Hosts 192.168.0.1–3 connected to a switch](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/04a-aws-networking-part-1/diagram-010.png)
 
 > Remember: a **switch works with MAC addresses**, not IP addresses. A MAC address is the physical hardware address of a network card.
 
@@ -232,7 +232,7 @@ Each host that needs an IP gets one from the CIDR range: `192.168.0.1`, `192.168
 
 To reach destinations **outside** your network, packets go through **routers**. Often there's a **mesh** of routers, each with its own routing table:
 
-![Network with switch connected to a mesh of routers A, B, C, D](images/04a-aws-networking-part-1/diagram-012.png)
+![Network with switch connected to a mesh of routers A, B, C, D](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/04a-aws-networking-part-1/diagram-012.png)
 
 **How does `192.168.0.1` send a packet to `8.8.8.8` (outside the network)?**
 
@@ -260,7 +260,7 @@ To reach destinations **outside** your network, packets go through **routers**. 
 
 1. **Fault tolerance:** if one router fails, packets keep flowing along another path.
 
-   ![Router A fails, traffic re-routes via other routers](images/04a-aws-networking-part-1/diagram-013.png)
+   ![Router A fails, traffic re-routes via other routers](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/04a-aws-networking-part-1/diagram-013.png)
 
 2. **Load balancing:** if Router D needs to send a huge amount of data to Router B, it doesn't have to choke a single path. It can send 50% via Router A and 50% via Router C.
 
@@ -278,15 +278,15 @@ Both of these setups are possible:
 
 **1. With a router mesh in between** (large networks):
 
-![Switch → router mesh → NAT](images/04a-aws-networking-part-1/diagram-015.png)
+![Switch → router mesh → NAT](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/04a-aws-networking-part-1/diagram-015.png)
 
 **2. Without a router mesh** (small setup, little traffic, short distances): the switch passes the packet directly to the NAT router.
 
-![Switch → NAT directly](images/04a-aws-networking-part-1/diagram-016.png)
+![Switch → NAT directly](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/04a-aws-networking-part-1/diagram-016.png)
 
 In this case the host's routing table says `0.0.0.0/0 → 192.168.0.8 (NAT router)`:
 
-![Packet flow from host via switch to NAT router using routing table and ARP](images/04a-aws-networking-part-1/diagram-017.png)
+![Packet flow from host via switch to NAT router using routing table and ARP](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/04a-aws-networking-part-1/diagram-017.png)
 
 ### Step 6 – Internet Gateway
 
@@ -294,11 +294,11 @@ The **Internet Gateway** is the final **specialized router** that connects your 
 
 **Small network:** Hosts → Switch → NAT → Internet Gateway → Internet
 
-![Switch → NAT → Internet Gateway → Internet](images/04a-aws-networking-part-1/diagram-019.png)
+![Switch → NAT → Internet Gateway → Internet](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/04a-aws-networking-part-1/diagram-019.png)
 
 **Larger network:** Hosts → Switch → Router mesh → NAT → Internet Gateway → Internet
 
-![Full network: switch, router mesh, NAT, internet gateway, internet](images/04a-aws-networking-part-1/stitch-full-network.png)
+![Full network: switch, router mesh, NAT, internet gateway, internet](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/04a-aws-networking-part-1/stitch-full-network.png)
 
 > 🔗 In the next part you'll see that **AWS VPC** gives you exactly these building blocks as managed services: **VPC** (your network with a CIDR), **subnets**, **route tables**, a **NAT Gateway** and an **Internet Gateway**.
 

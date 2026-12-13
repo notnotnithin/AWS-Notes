@@ -8,7 +8,7 @@ Every note has **Previous / Index / Next** links at the top and bottom, a **tabl
 
 ## 🗺️ Learning roadmap
 
-![AWS learning roadmap: Foundation → Networking → Compute → Storage / Database / Container → Serverless](notes/images/00-roadmap.png)
+![AWS learning roadmap: Foundation → Networking → Compute → Storage / Database / Container → Serverless](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/00-roadmap.png)
 
 ---
 

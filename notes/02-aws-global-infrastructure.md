@@ -51,7 +51,7 @@ Examples: **Mumbai** (`ap-south-1`), **Singapore** (`ap-southeast-1`), **N. Virg
 | **Regional services** | A resource created in Region 1 is **not visible** in other Regions | EC2, RDS, Lambda, S3 buckets |
 | **Global services** | Shared across **all** Regions | IAM, CloudFront (CDN), Route 53 (DNS) |
 
-![Global services (IAM, Route 53, CloudFront) sit above the Regions; EC2, RDS and S3 live inside a Region](images/02-aws-global-infrastructure/diagram-001.png)
+![Global services (IAM, Route 53, CloudFront) sit above the Regions; EC2, RDS and S3 live inside a Region](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/02-aws-global-infrastructure/diagram-001.png)
 
 #### Zonal vs Regional (Multi-AZ) services
 
@@ -62,11 +62,11 @@ Drilling down **inside** a Region, some regional services are also **zonal**:
 | **Zonal services** | Created in **one AZ**, **not** replicated to other AZs in the same Region | EC2 instance, EBS volume |
 | **Regional (not zonal) services** | Operate at Region scope; **AWS automatically replicates across multiple AZs** for you | S3, DynamoDB, Lambda |
 
-![Inside each Region: S3 and DynamoDB span the Region, while EC2 and EBS live inside a single AZ](images/02-aws-global-infrastructure/diagram-002.png)
+![Inside each Region: S3 and DynamoDB span the Region, while EC2 and EBS live inside a single AZ](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/02-aws-global-infrastructure/diagram-002.png)
 
 #### Region naming
 
-![AWS console Region selector](images/02-aws-global-infrastructure/img-001.png)
+![AWS console Region selector](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/02-aws-global-infrastructure/img-001.png)
 
 Region codes follow the pattern **`{geographic area}-{sub area}-{sequence number}`**.
 
@@ -98,7 +98,7 @@ AWS has **30+ Regions** distributed across the world.
 - **Physical servers** are where all AWS services ultimately live, whether they're regional or zonal.
 - If a service is **regional**, AWS automatically replicates it to physical servers in other AZs.
 
-![Two Availability Zones in a Region, each made of multiple buildings](images/02-aws-global-infrastructure/diagram-003.png)
+![Two Availability Zones in a Region, each made of multiple buildings](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/02-aws-global-infrastructure/diagram-003.png)
 
 **Each Region generally has ≥ 3 AZs.** Why? Multiple AZs let you **survive a single data center failure**:
 
@@ -113,7 +113,7 @@ AWS has **30+ Regions** distributed across the world.
 
 #### AZ naming
 
-![Availability Zones list in the AWS console](images/02-aws-global-infrastructure/img-002.png)
+![Availability Zones list in the AWS console](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/02-aws-global-infrastructure/img-002.png)
 
 `ap-northeast-1a` → **`ap-northeast-1`** = parent Region (Tokyo), **`a` / `b` / `c`** = AZ identifier.
 
@@ -125,7 +125,7 @@ AWS has **30+ Regions** distributed across the world.
 
 **The problem:** a user in **Kolkata** is served from the nearest Region, **Mumbai**, about 1,500+ km away, with a round-trip latency of around **30 ms**.
 
-![User in Kolkata connecting to the Mumbai Region, about 1500 km away with 30 ms latency](images/02-aws-global-infrastructure/diagram-004.png)
+![User in Kolkata connecting to the Mumbai Region, about 1500 km away with 30 ms latency](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/02-aws-global-infrastructure/diagram-004.png)
 
 30 ms is fine for most businesses, but for **video calling, live gaming, real-time media, AR/VR**, etc. it isn't acceptable.
 
@@ -138,7 +138,7 @@ AWS has **30+ Regions** distributed across the world.
   - (a few others, such as some networking and load-balancing features)
 - For everything else (S3, DynamoDB, etc.) it **relies on the parent Region**.
 
-![Local Zone in Kolkata connected to its parent Region, Mumbai](images/02-aws-global-infrastructure/diagram-005.png)
+![Local Zone in Kolkata connected to its parent Region, Mumbai](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/02-aws-global-infrastructure/diagram-005.png)
 
 **When does a Local Zone help?**
 
@@ -149,7 +149,7 @@ AWS has **30+ Regions** distributed across the world.
 
 #### Local Zone naming
 
-![Local Zones list in the AWS console](images/02-aws-global-infrastructure/img-003.png)
+![Local Zones list in the AWS console](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/02-aws-global-infrastructure/img-003.png)
 
 `ap-south-1-ccu-1a` → **`ap-south-1`** = parent Region, **`ccu`** = city code (Kolkata), **`1a`** = Local Zone identifier.
 
@@ -178,7 +178,7 @@ AWS has **30+ Regions** distributed across the world.
 2. The query goes to the **nearest Route 53 edge**.
 3. Route 53 returns the IP or endpoint of a **CloudFront edge**, a **load balancer** (ALB in Mumbai or Singapore), an **API Gateway**, etc., depending on the **Route 53 routing policy**.
 
-![User in Kolkata → nearest Route 53 edge → returns endpoint in Mumbai or Singapore Region](images/02-aws-global-infrastructure/stitch-edge.png)
+![User in Kolkata → nearest Route 53 edge → returns endpoint in Mumbai or Singapore Region](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/02-aws-global-infrastructure/stitch-edge.png)
 
 ---
 
@@ -288,7 +288,7 @@ The name comes from the small flame in a gas heater that's always on, ready to i
   - **Writes** arriving in the DR Region are sent to the **primary Region's DB**.
   - Other teams send **0%** traffic to DR but **regularly test** it: they take the primary down, promote DR to primary and serve all traffic from it, so there are no surprises in a real disaster.
 
-![Warm standby: primary Region with live DB sync to a DR Region where app and DB servers are running](images/02-aws-global-infrastructure/diagram-012.png)
+![Warm standby: primary Region with live DB sync to a DR Region where app and DB servers are running](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/02-aws-global-infrastructure/diagram-012.png)
 
 **On disaster:**
 
@@ -307,7 +307,7 @@ The name comes from the small flame in a gas heater that's always on, ready to i
 - If one fails, the other absorbs the traffic, so there's **no downtime at all**.
 - The database syncs **in both directions**.
 
-![Active-Active: Mumbai and Singapore Regions both serving users with two-way DB sync](images/02-aws-global-infrastructure/diagram-014.png)
+![Active-Active: Mumbai and Singapore Regions both serving users with two-way DB sync](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/02-aws-global-infrastructure/diagram-014.png)
 
 #### Resolving write conflicts in Active-Active
 

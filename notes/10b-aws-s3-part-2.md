@@ -37,7 +37,7 @@
 
 ### Flow
 
-![Spring Boot → AWS SDK → credentials provider → SigV4 → signed request → S3 verifies signature and IAM policies](images/10b-aws-s3-part-2/diagram-001.png)
+![Spring Boot → AWS SDK → credentials provider → SigV4 → signed request → S3 verifies signature and IAM policies](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/10b-aws-s3-part-2/diagram-001.png)
 
 1. A Spring Boot controller calls the S3 interface, e.g. `putObject(...)`.
 2. The **AWS SDK** asks the **credentials provider** for credentials and gets the **access key + secret key**.
@@ -52,11 +52,11 @@
 
 You created a bucket in [Part 1](10a-aws-s3-part-1.md#creating-a-bucket-console): general purpose, unique name, ACLs disabled, block all public access, versioning as needed, default encryption.
 
-![Create bucket](images/10b-aws-s3-part-2/img-001.png)
+![Create bucket](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/10b-aws-s3-part-2/img-001.png)
 
-![Object ownership and block public access](images/10b-aws-s3-part-2/img-002.png)
+![Object ownership and block public access](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/10b-aws-s3-part-2/img-002.png)
 
-![Default encryption and Create bucket](images/10b-aws-s3-part-2/img-005.png)
+![Default encryption and Create bucket](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/10b-aws-s3-part-2/img-005.png)
 
 ### Step 2 – Create an IAM user for the app
 
@@ -183,11 +183,11 @@ public class S3TestController {
 
 Call it from Postman (`POST /api/s3/upload`, form-data `file`):
 
-![Postman upload – 200 OK Uploaded: s3part1thumb.jpg](images/10b-aws-s3-part-2/img-008.png)
+![Postman upload – 200 OK Uploaded: s3part1thumb.jpg](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/10b-aws-s3-part-2/img-008.png)
 
 Verify in the AWS console that the file was uploaded:
 
-![Bucket objects – s3part1thumb.jpg uploaded](images/10b-aws-s3-part-2/img-009.png)
+![Bucket objects – s3part1thumb.jpg uploaded](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/10b-aws-s3-part-2/img-009.png)
 
 ### What S3Client hides from you: SigV4 request signing
 
@@ -362,9 +362,9 @@ So the **same code** works on your laptop (with `~/.aws/credentials`) **and** on
 
 **Test:** deploy to an EC2 instance that has the role attached, then call the upload API on the EC2's IP:
 
-![Postman → EC2 public IP /s3/upload – 200 OK](images/10b-aws-s3-part-2/img-011.png)
+![Postman → EC2 public IP /s3/upload – 200 OK](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/10b-aws-s3-part-2/img-011.png)
 
-![Bucket shows uploaded windowshortthumb.png](images/10b-aws-s3-part-2/img-012.png)
+![Bucket shows uploaded windowshortthumb.png](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/10b-aws-s3-part-2/img-012.png)
 
 ---
 

@@ -33,7 +33,7 @@
 
 > **Identity X** wants to perform **Action Y** on **Resource Z**. **Allow or Deny?**
 
-![WHO (identity) wants WHAT (service:API operation) on WHICH (resource)](images/03-aws-iam/diagram-001.png)
+![WHO (identity) wants WHAT (service:API operation) on WHICH (resource)](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/03-aws-iam/diagram-001.png)
 
 For example: *User "Shrayansh" wants to invoke the S3 `GetObject` API on `bucket-prod/videos/*`. Allow or deny?*
 
@@ -44,14 +44,14 @@ For example: *User "Shrayansh" wants to invoke the S3 `GetObject` API on `bucket
 
 When you create an AWS account (see [01](01-aws-account-setup.md)), you get a single **root user** with full access to everything:
 
-![Root user with username/password has full access to S3, EC2, DynamoDB, Lambda etc.](images/03-aws-iam/diagram-002.png)
+![Root user with username/password has full access to S3, EC2, DynamoDB, Lambda etc.](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/03-aws-iam/diagram-002.png)
 
 - The root user has **unlimited power**. It can even **delete the account**.
 - Sharing root credentials across a team is **extremely risky**: everyone gets unrestricted access, with no isolation and no accountability (you can't tell who did what).
 
 A real organisation needs **different permissions for different people**:
 
-![Developers, DevOps and Finance each need different permissions](images/03-aws-iam/diagram-003.png)
+![Developers, DevOps and Finance each need different permissions](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/03-aws-iam/diagram-003.png)
 
 | Team member | Needs |
 |---|---|
@@ -93,19 +93,19 @@ So you need **multiple identities, each with precise permissions, managed indepe
 
 **Step 1:** Go to **IAM → Users → Create user**.
 
-![IAM Users page with Create user button](images/03-aws-iam/img-001.png)
+![IAM Users page with Create user button](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/03-aws-iam/img-001.png)
 
 **Step 2:** Enter a **username** and click **Next**.
 
-![Specify user details](images/03-aws-iam/img-002.png)
+![Specify user details](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/03-aws-iam/img-002.png)
 
 **Step 3:** For now, just click **Next**. Groups, policies and permission boundaries are covered later in this note.
 
-![Set permissions step](images/03-aws-iam/img-003.png)
+![Set permissions step](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/03-aws-iam/img-003.png)
 
 **Step 4:** The user is created. Notice the **ARN**, the unique identifier for this IAM user.
 
-![User summary showing ARN](images/03-aws-iam/img-004.png)
+![User summary showing ARN](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/03-aws-iam/img-004.png)
 
 #### How will this new user log in?
 
@@ -118,33 +118,33 @@ There are two ways:
 
 **Enable console access:** go to **Security credentials → Enable console access** and set a password.
 
-![Security credentials tab](images/03-aws-iam/img-005.png)
+![Security credentials tab](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/03-aws-iam/img-005.png)
 
-![Enable console access – set custom password](images/03-aws-iam/img-006.png)
+![Enable console access – set custom password](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/03-aws-iam/img-006.png)
 
 Save the **console sign-in URL, username and password**. You will need them to log in.
 
-![Console password created – save sign-in URL, username and password](images/03-aws-iam/img-008.png)
+![Console password created – save sign-in URL, username and password](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/03-aws-iam/img-008.png)
 
 **Create an access key:** click **Create access key** and select your use case. Based on your reason, AWS suggests **better alternatives**. For example, for an app running on EC2 it recommends using an **IAM Role** instead of long-lived keys (more on roles below).
 
-![Access key best practices & alternatives](images/03-aws-iam/img-007.png)
+![Access key best practices & alternatives](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/03-aws-iam/img-007.png)
 
 Save the **access key** and **secret access key**. The secret is shown **only once**.
 
-![Retrieve access keys](images/03-aws-iam/img-009.png)
+![Retrieve access keys](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/03-aws-iam/img-009.png)
 
 ### Logging in as the user and calling AWS from code
 
 **Console login:** use the sign-in URL returned when the user was created (it contains the account ID), then enter the IAM username and password.
 
-![IAM user sign in page](images/03-aws-iam/img-010.png)
+![IAM user sign in page](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/03-aws-iam/img-010.png)
 
-![Logged in console home](images/03-aws-iam/img-011.png)
+![Logged in console home](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/03-aws-iam/img-011.png)
 
 When you open S3, you get **Access Denied**:
 
-![S3 Buckets: You don't have permissions to list buckets](images/03-aws-iam/img-012.png)
+![S3 Buckets: You don't have permissions to list buckets](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/03-aws-iam/img-012.png)
 
 **From code (Spring Boot + AWS SDK v2):**
 
@@ -218,7 +218,7 @@ public class S3Controller {
 
 Calling `GET /s3/buckets` from Postman also returns **Access Denied**:
 
-![Postman – Access Denied](images/03-aws-iam/img-013.png)
+![Postman – Access Denied](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/03-aws-iam/img-013.png)
 
 **Why "Access Denied" everywhere?** Because **every AWS API call is denied by default**, and you haven't granted this new user any permission yet.
 
@@ -247,7 +247,7 @@ There are **two types**. They use the same JSON language but look at access from
 
 **Identity-based policy** attached to `USER-1`:
 
-![Identity-based policy attached to USER-1](images/03-aws-iam/diagram-007.png)
+![Identity-based policy attached to USER-1](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/03-aws-iam/diagram-007.png)
 
 ```json
 {
@@ -274,7 +274,7 @@ There are **two types**. They use the same JSON language but look at access from
 
 **Resource-based policy** attached to the bucket. Since the policy is attached to the resource, it must specify **all three**: **who** is allowed to access it, **what** operation they can perform, and on **which** resource.
 
-![Resource-based policy on bucket-prod with a Principal](images/03-aws-iam/diagram-009.png)
+![Resource-based policy on bucket-prod with a Principal](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/03-aws-iam/diagram-009.png)
 
 ```json
 {
@@ -300,15 +300,15 @@ USER-1 ──try to access──► S3 bucket-prod ──"allow?"──► IAM e
 
 **Step 1:** Go to **IAM → Policies → Create policy**.
 
-![IAM Policies – Create policy](images/03-aws-iam/img-014.png)
+![IAM Policies – Create policy](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/03-aws-iam/img-014.png)
 
 **Step 2:** Click **JSON**.
 
-![Policy editor – JSON tab](images/03-aws-iam/img-015.png)
+![Policy editor – JSON tab](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/03-aws-iam/img-015.png)
 
 **Step 3:** Add the policy document and click **Next**.
 
-![Add policy document](images/03-aws-iam/img-016.png)
+![Add policy document](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/03-aws-iam/img-016.png)
 
 ```json
 {
@@ -328,55 +328,55 @@ USER-1 ──try to access──► S3 bucket-prod ──"allow?"──► IAM e
 
 **Step 4:** Give the policy a proper name and click **Create policy**.
 
-![Policy name](images/03-aws-iam/img-017.png)
+![Policy name](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/03-aws-iam/img-017.png)
 
-![Policy created](images/03-aws-iam/img-018.png)
+![Policy created](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/03-aws-iam/img-018.png)
 
 **Step 5:** Attach the policy to the user: **IAM → Users → (user) → Permissions tab → Add permissions**.
 
-![User permissions tab](images/03-aws-iam/img-019.png)
+![User permissions tab](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/03-aws-iam/img-019.png)
 
-![Add permissions dropdown](images/03-aws-iam/img-020.png)
+![Add permissions dropdown](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/03-aws-iam/img-020.png)
 
 **Step 6:** Choose **Attach policies directly**, search for your custom policy, select it and click **Add permissions**.
 
-![Attach policies directly](images/03-aws-iam/img-021.png)
+![Attach policies directly](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/03-aws-iam/img-021.png)
 
-![Add permissions – review](images/03-aws-iam/img-022.png)
+![Add permissions – review](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/03-aws-iam/img-022.png)
 
 **Result:** the user who was getting **Access Denied** before…
 
-![Earlier – access denied](images/03-aws-iam/img-023.png)
+![Earlier – access denied](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/03-aws-iam/img-023.png)
 
 …now gets access after refreshing the page:
 
-![After policy attached – buckets visible](images/03-aws-iam/img-024.png)
+![After policy attached – buckets visible](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/03-aws-iam/img-024.png)
 
 The Postman call also works now:
 
-![Postman – SUCCESS](images/03-aws-iam/img-025.png)
+![Postman – SUCCESS](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/03-aws-iam/img-025.png)
 
 ### Hands-on: create a resource-based policy (S3 bucket policy)
 
 **Step 1:** First **remove** the identity policy you just attached, so you can test the bucket policy on its own.
 
-![Remove the policy from the user](images/03-aws-iam/img-027.png)
+![Remove the policy from the user](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/03-aws-iam/img-027.png)
 
 **Step 2:** A resource-based policy needs a resource. Go to **S3 → Create bucket**, give it a name (e.g. `sj-payment-prod`) and keep everything else as default.
 
-![S3 – Create bucket](images/03-aws-iam/img-026.png)
+![S3 – Create bucket](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/03-aws-iam/img-026.png)
 
-![Create bucket – provide name](images/03-aws-iam/img-028.png)
+![Create bucket – provide name](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/03-aws-iam/img-028.png)
 
 **Step 3:** Open the new bucket → **Permissions** → **Bucket policy → Edit**.
 
-![Open the bucket](images/03-aws-iam/img-029.png)
+![Open the bucket](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/03-aws-iam/img-029.png)
 
-![Permissions tab – Bucket policy Edit](images/03-aws-iam/img-030.png)
+![Permissions tab – Bucket policy Edit](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/03-aws-iam/img-030.png)
 
 **Step 4:** Add the policy JSON and click **Save**.
 
-![Bucket policy JSON](images/03-aws-iam/img-031.png)
+![Bucket policy JSON](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/03-aws-iam/img-031.png)
 
 ```json
 {
@@ -415,11 +415,11 @@ public String bucketLocation() {
 }
 ```
 
-![Postman – bucket location works](images/03-aws-iam/img-032.png)
+![Postman – bucket location works](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/03-aws-iam/img-032.png)
 
 **But in the console UI you still see Access Denied on the S3 bucket list.**
 
-![Console – access denied on bucket list](images/03-aws-iam/img-033.png)
+![Console – access denied on bucket list](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/03-aws-iam/img-033.png)
 
 **Why?** The `s3/buckets` page tries to load **all buckets** (`s3:ListAllMyBuckets`), not one specific bucket, and your policy is attached only to one specific resource. With the API you can test operations on that specific resource directly. To make the console work, you'd also need an **identity-based** policy allowing `s3:ListAllMyBuckets`.
 
@@ -429,7 +429,7 @@ When a request arrives, AWS gathers **all applicable policies** (identity-based,
 
 > **Explicit DENY  >  Explicit ALLOW  >  Implicit DENY (the default)**
 
-![Simplified evaluation flow: explicit deny? → allow? → implicit deny](images/03-aws-iam/diagram-013.png)
+![Simplified evaluation flow: explicit deny? → allow? → implicit deny](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/03-aws-iam/diagram-013.png)
 
 ```
               Call arrives
@@ -507,15 +507,15 @@ Notes:
 
 **Step 1:** Go to **IAM → User groups → Create group**.
 
-![User groups – Create group](images/03-aws-iam/img-034.png)
+![User groups – Create group](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/03-aws-iam/img-034.png)
 
 **Step 2:** Enter a group name, optionally **add users**, **attach policies**, then click **Create group**.
 
-![Create group – name, users, policies](images/03-aws-iam/img-035.png)
+![Create group – name, users, policies](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/03-aws-iam/img-035.png)
 
 **Step 3:** If you didn't add a user while creating the group, go to **IAM → Users → (user) → Groups → Add user to groups**.
 
-![Add user to groups](images/03-aws-iam/img-036.png)
+![Add user to groups](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/03-aws-iam/img-036.png)
 
 ---
 
@@ -548,7 +548,7 @@ Instead of storing **long-lived** access keys (a security risk if they leak), us
 
 Every role has **two parts**:
 
-![Role SeniorSDERole has two parts: Trust Policy and Permissions Policy](images/03-aws-iam/diagram-020.png)
+![Role SeniorSDERole has two parts: Trust Policy and Permissions Policy](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/03-aws-iam/diagram-020.png)
 
 | Part | Answers | Example |
 |---|---|---|
@@ -602,7 +602,7 @@ The **user** also needs permission to call `sts:AssumeRole` on that role, throug
 }
 ```
 
-![User's policy allowing sts:AssumeRole on SeniorSDERole](images/03-aws-iam/diagram-021.png)
+![User's policy allowing sts:AssumeRole on SeniorSDERole](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/03-aws-iam/diagram-021.png)
 
 > For an **AWS service** to assume a role (e.g. EC2), the trust policy's principal is the service: `"Principal": { "Service": "ec2.amazonaws.com" }`.
 
@@ -610,51 +610,51 @@ The **user** also needs permission to call `sts:AssumeRole` on that role, throug
 
 **Step 1:** Go to **IAM → Roles → Create role**.
 
-![IAM Roles – Create role](images/03-aws-iam/img-037.png)
+![IAM Roles – Create role](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/03-aws-iam/img-037.png)
 
 **Step 2:** Choose **Custom trust policy** and paste the trust policy.
 
-![Custom trust policy](images/03-aws-iam/img-038.png)
+![Custom trust policy](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/03-aws-iam/img-038.png)
 
-![Trust policy JSON](images/03-aws-iam/img-040.png)
+![Trust policy JSON](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/03-aws-iam/img-040.png)
 
 **Step 3:** Attach the **permissions policy**.
 
-![Attach permissions policy](images/03-aws-iam/img-039.png)
+![Attach permissions policy](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/03-aws-iam/img-039.png)
 
 **Step 4:** Enter the role name (`SeniorSDERole`), review the trust policy and permissions, then create the role.
 
-![Name, review and create](images/03-aws-iam/img-041.png)
+![Name, review and create](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/03-aws-iam/img-041.png)
 
 **Step 5:** Allow the user to assume the role: **IAM → Users → (user) → Permissions → Add permissions → Create inline policy**.
 
-![Create inline policy](images/03-aws-iam/img-042.png)
+![Create inline policy](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/03-aws-iam/img-042.png)
 
 Add the `sts:AssumeRole` policy document, name it and click **Create policy**.
 
-![Inline policy document](images/03-aws-iam/img-043.png)
+![Inline policy document](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/03-aws-iam/img-043.png)
 
-![Inline policy name](images/03-aws-iam/img-044.png)
+![Inline policy name](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/03-aws-iam/img-044.png)
 
-![Inline policy created](images/03-aws-iam/img-045.png)
+![Inline policy created](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/03-aws-iam/img-045.png)
 
 **Step 6:** Log in as the user and try S3. It's **still Access Denied!**
 
-![Still access denied](images/03-aws-iam/img-046.png)
+![Still access denied](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/03-aws-iam/img-046.png)
 
 **Why?** The user is *allowed* to use the role but hasn't **assumed** it yet. The user has to call the **`AssumeRole`** endpoint, and only then gets the role's permissions for a limited time.
 
 **Step 7: assume the role in the console.** Open the role and copy **"Link to switch roles in console"**.
 
-![Role – Link to switch roles in console](images/03-aws-iam/img-047.png)
+![Role – Link to switch roles in console](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/03-aws-iam/img-047.png)
 
 Paste that link into the browser where the user is logged in and click **Switch Role**.
 
-![Switch Role page](images/03-aws-iam/img-048.png)
+![Switch Role page](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/03-aws-iam/img-048.png)
 
 The user has now assumed `SeniorSDERole` for a limited time (the role name appears at the top right):
 
-![User now working as SeniorSDERole](images/03-aws-iam/img-049.png)
+![User now working as SeniorSDERole](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/03-aws-iam/img-049.png)
 
 S3 now works ✅.
 

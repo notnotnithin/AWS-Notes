@@ -35,7 +35,7 @@ EC2 ──► Launch Template (custom AMI, vCPU/RAM, security group …)
                  ──► EC2  EC2  …  EC2
 ```
 
-![EC2 → Launch Template → Auto Scaling Group → many EC2](images/08-aws-application-load-balancer/diagram-001.png)
+![EC2 → Launch Template → Auto Scaling Group → many EC2](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/08-aws-application-load-balancer/diagram-001.png)
 
 But **users** still have problems reaching these instances:
 
@@ -70,7 +70,7 @@ Users ──HTTP:80──► Application Load Balancer ──HTTP:8080──► 
                                             └─ also registers them with the target group
 ```
 
-![ALB → target group ← ASG registers instances](images/08-aws-application-load-balancer/diagram-008.png)
+![ALB → target group ← ASG registers instances](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/08-aws-application-load-balancer/diagram-008.png)
 
 - The ALB works at **Layer 7 (HTTP/HTTPS)**. It understands URLs, headers, hosts and methods, so it can route smartly.
 - It's **fully managed** and **highly available**: AWS runs ALB nodes in every AZ/subnet you select.
@@ -92,7 +92,7 @@ Users ──HTTP:80──► Application Load Balancer ──HTTP:8080──► 
 
 ## How a request flows through the ALB
 
-![Sequence: user → ALB (rules) → target group (healthy targets) → EC2 → response](images/08-aws-application-load-balancer/diagram-007.png)
+![Sequence: user → ALB (rules) → target group (healthy targets) → EC2 → response](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/08-aws-application-load-balancer/diagram-007.png)
 
 1. The **user** sends an **HTTP request on port 80** to the ALB's DNS name.
 2. The **ALB** runs its **listener rules**, e.g. "path `/order/*` goes to target group X".
@@ -118,7 +118,7 @@ Users ──HTTP:80──► Application Load Balancer ──HTTP:8080──► 
 5. **Target group** in the VPC.
 6. **Auto Scaling Group** in the VPC (private subnets).
 
-![Full architecture: 2 AZs, public subnets with ALB, private subnets with EC2 from ASG, target group, IGW](images/08-aws-application-load-balancer/stitch-architecture.png)
+![Full architecture: 2 AZs, public subnets with ALB, private subnets with EC2 from ASG, target group, IGW](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/08-aws-application-load-balancer/stitch-architecture.png)
 
 ---
 
@@ -128,7 +128,7 @@ Users ──HTTP:80──► Application Load Balancer ──HTTP:8080──► 
 
 **VPC → Create VPC → "VPC and more"** builds everything in one go:
 
-![VPC settings – VPC and more, name ALB-ASG-DEMO-VPC, 10.0.0.0/16](images/08-aws-application-load-balancer/img-002.png)
+![VPC settings – VPC and more, name ALB-ASG-DEMO-VPC, 10.0.0.0/16](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/08-aws-application-load-balancer/img-002.png)
 
 - **Number of AZs:** 2
 - **Public subnets:** 2
@@ -136,11 +136,11 @@ Users ──HTTP:80──► Application Load Balancer ──HTTP:8080──► 
 - **NAT gateways:** **None**. The EC2 instances don't need to reach the internet, because the custom AMI already contains Java and the app.
 - **VPC endpoints:** None
 
-![2 AZs, 2 public, 2 private subnets, no NAT gateway](images/08-aws-application-load-balancer/img-003.png)
+![2 AZs, 2 public, 2 private subnets, no NAT gateway](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/08-aws-application-load-balancer/img-003.png)
 
 The preview shows the VPC, 4 subnets, route tables and IGW:
 
-![VPC preview – subnets, route tables, IGW](images/08-aws-application-load-balancer/img-004.png)
+![VPC preview – subnets, route tables, IGW](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/08-aws-application-load-balancer/img-004.png)
 
 ### Step 2 – Security groups for ALB and private EC2
 
@@ -153,11 +153,11 @@ Why create security groups **first**? Because the **launch template needs the EC
 
 **1. Create the ALB security group:** VPC → Security groups → Create security group. This lets users reach the ALB on port 80.
 
-![alb-sg – inbound HTTP 80 from anywhere](images/08-aws-application-load-balancer/img-005.png)
+![alb-sg – inbound HTTP 80 from anywhere](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/08-aws-application-load-balancer/img-005.png)
 
 **2. Create the private EC2 security group.** This allows the ALB to connect inbound to EC2 on port 8080.
 
-![private-ec2-sg – inbound 8080 from alb-sg](images/08-aws-application-load-balancer/img-006.png)
+![private-ec2-sg – inbound 8080 from alb-sg](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/08-aws-application-load-balancer/img-006.png)
 
 > 💡 **Note the source:** it's the **ALB's security group**, not an IP range. Only traffic coming from resources that have `alb-sg` is allowed, so nobody can bypass the load balancer to hit EC2 directly.
 
@@ -165,17 +165,17 @@ Why create security groups **first**? Because the **launch template needs the EC
 
 You already know how to create a launch template ([07 · ASG](07-aws-auto-scaling-group.md#step-4--create-a-launch-template)). Here you **modify the existing one**: **Actions → Modify template (Create new version)**.
 
-![Launch templates – Actions → Modify template (Create new version)](images/08-aws-application-load-balancer/img-007.png)
+![Launch templates – Actions → Modify template (Create new version)](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/08-aws-application-load-balancer/img-007.png)
 
 The only change: choose the **new `private-ec2-sg`** security group, so instances only accept traffic from the ALB.
 
-![Modify template – source template, AMI myapp-ami-v1](images/08-aws-application-load-balancer/img-008.png)
+![Modify template – source template, AMI myapp-ami-v1](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/08-aws-application-load-balancer/img-008.png)
 
-![Network settings – subnet not included, security group private-ec2-sg](images/08-aws-application-load-balancer/img-009.png)
+![Network settings – subnet not included, security group private-ec2-sg](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/08-aws-application-load-balancer/img-009.png)
 
 > ⚠️ Every time you modify a launch template, a **new version** is created (the **latest version** changes, but the **default version** may not). **Make sure the ASG uses the updated version.**
 
-![Launch template – default version vs latest version](images/08-aws-application-load-balancer/img-010.png)
+![Launch template – default version vs latest version](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/08-aws-application-load-balancer/img-010.png)
 
 ### Step 4 – Create the target group
 
@@ -193,27 +193,27 @@ Create the target group **before** the ALB and ASG, so you can attach it to both
 | Protocol version | HTTP1 |
 | Health check path | The health endpoint of your app, e.g. `/`, `/health` or `/actuator/health` |
 
-![Create target group – Instances, alb-tg, HTTP 8080](images/08-aws-application-load-balancer/img-011.png)
+![Create target group – Instances, alb-tg, HTTP 8080](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/08-aws-application-load-balancer/img-011.png)
 
-![IP type, VPC, protocol version](images/08-aws-application-load-balancer/img-012.png)
+![IP type, VPC, protocol version](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/08-aws-application-load-balancer/img-012.png)
 
-![Health checks – protocol and path](images/08-aws-application-load-balancer/img-013.png)
+![Health checks – protocol and path](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/08-aws-application-load-balancer/img-013.png)
 
 **You don't need to add EC2 instances manually.** The ASG will register them.
 
-![Register targets – skip, ASG will do it](images/08-aws-application-load-balancer/img-014.png)
+![Register targets – skip, ASG will do it](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/08-aws-application-load-balancer/img-014.png)
 
 Review and click **Create**.
 
-![Review and create](images/08-aws-application-load-balancer/img-015.png)
+![Review and create](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/08-aws-application-load-balancer/img-015.png)
 
-![Target group created](images/08-aws-application-load-balancer/img-016.png)
+![Target group created](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/08-aws-application-load-balancer/img-016.png)
 
 ### Step 5 – Create the ALB in the public subnets
 
 **EC2 → Load Balancers → Create load balancer → Application Load Balancer**
 
-![Create Application Load Balancer – name, internet-facing, IPv4](images/08-aws-application-load-balancer/img-017.png)
+![Create Application Load Balancer – name, internet-facing, IPv4](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/08-aws-application-load-balancer/img-017.png)
 
 | Setting | Value |
 |---|---|
@@ -224,53 +224,53 @@ Review and click **Create**.
 | Security group | **`alb-sg`** |
 | Listener | **HTTP : 80** → default action **Forward to target group `alb-tg`** |
 
-![Network mapping – VPC, 2 AZs, public subnets](images/08-aws-application-load-balancer/img-018.png)
+![Network mapping – VPC, 2 AZs, public subnets](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/08-aws-application-load-balancer/img-018.png)
 
-![Security group alb-sg, listener HTTP:80 forward to alb-tg](images/08-aws-application-load-balancer/img-019.png)
+![Security group alb-sg, listener HTTP:80 forward to alb-tg](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/08-aws-application-load-balancer/img-019.png)
 
 ### Step 6 – Create the ASG in the private subnets
 
 **EC2 → Auto Scaling Groups → Create Auto Scaling group**
 
-![Create Auto Scaling group – name](images/08-aws-application-load-balancer/img-020.png)
+![Create Auto Scaling group – name](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/08-aws-application-load-balancer/img-020.png)
 
 Select the **launch template** and **double-check the version** (the latest one, with `private-ec2-sg`):
 
-![Launch template myapp-lt-v1, version 4](images/08-aws-application-load-balancer/img-021.png)
+![Launch template myapp-lt-v1, version 4](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/08-aws-application-load-balancer/img-021.png)
 
 Select the VPC and the **2 private subnets**. The ASG distributes EC2 instances across them.
 
 **Attach to an existing load balancer** → **Choose from your load balancer target groups** → **`alb-tg`**:
 
-![Load balancing – attach to existing load balancer target group alb-tg](images/08-aws-application-load-balancer/img-022.png)
+![Load balancing – attach to existing load balancer target group alb-tg](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/08-aws-application-load-balancer/img-022.png)
 
 **Health checks:** turn on **Elastic Load Balancing health checks** (recommended). The ASG then also considers the **health status reported by the load balancer**: if the ALB marks an instance unhealthy (e.g. the app crashed while the VM is still running), the ASG **replaces** it.
 
-![Health checks – turn on ELB health checks, grace period 300s](images/08-aws-application-load-balancer/img-023.png)
+![Health checks – turn on ELB health checks, grace period 300s](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/08-aws-application-load-balancer/img-023.png)
 
 Group size and scaling (e.g. desired 2, min 2, max 4, target tracking CPU 50%):
 
-![Group size and target tracking policy](images/08-aws-application-load-balancer/img-024.png)
+![Group size and target tracking policy](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/08-aws-application-load-balancer/img-024.png)
 
 Add a **Name tag** (e.g. `private-ec2-instance`) so the launched instances are easy to identify:
 
-![Add tag Name = private-ec2-instance](images/08-aws-application-load-balancer/img-025.png)
+![Add tag Name = private-ec2-instance](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/08-aws-application-load-balancer/img-025.png)
 
 ### Step 7 – Verify
 
 **Instances are private.** The ASG's instances have **no public IP**, only private IPs in the private subnets:
 
-![Instances list – private-ec2-instance without public IPv4](images/08-aws-application-load-balancer/img-026.png)
+![Instances list – private-ec2-instance without public IPv4](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/08-aws-application-load-balancer/img-026.png)
 
-![Instance summary – private IP only, private subnet](images/08-aws-application-load-balancer/img-027.png)
+![Instance summary – private IP only, private subnet](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/08-aws-application-load-balancer/img-027.png)
 
 **Target health:** **EC2 → Target Groups → `alb-tg` → Targets**. Both targets should be **Healthy**:
 
-![Target group alb-tg – 2 healthy targets in 2 AZs](images/08-aws-application-load-balancer/img-028.png)
+![Target group alb-tg – 2 healthy targets in 2 AZs](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/08-aws-application-load-balancer/img-028.png)
 
 **Users connect to the ALB DNS name:** **EC2 → Load Balancers → `alb-demo`**, copy the **DNS name** and open it in a browser:
 
-![Browser – alb-demo-xxxx.ap-south-1.elb.amazonaws.com shows Hi all](images/08-aws-application-load-balancer/img-029.png)
+![Browser – alb-demo-xxxx.ap-south-1.elb.amazonaws.com shows Hi all](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/08-aws-application-load-balancer/img-029.png)
 
 ✅ Users hit **one stable URL**, the ALB spreads requests across healthy private instances, and the ASG keeps the fleet healthy and sized correctly.
 
@@ -301,21 +301,21 @@ Actions: **forward** (optionally weighted across target groups, which is great f
 
 **In the console:** Load balancer → **Listeners and rules** → select **HTTP:80** → **Add rule**:
 
-![Load balancer – Listeners and rules](images/08-aws-application-load-balancer/img-030.png)
+![Load balancer – Listeners and rules](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/08-aws-application-load-balancer/img-030.png)
 
-![Listener HTTP:80 – rules, default rule forward to alb-tg](images/08-aws-application-load-balancer/img-031.png)
+![Listener HTTP:80 – rules, default rule forward to alb-tg](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/08-aws-application-load-balancer/img-031.png)
 
 Add a condition (Host header, **Path**, query string, HTTP method, HTTP header, source IP):
 
-![Add rule – Add condition: Path](images/08-aws-application-load-balancer/img-032.png)
+![Add rule – Add condition: Path](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/08-aws-application-load-balancer/img-032.png)
 
 Path value `/users/*`:
 
-![Condition Path = /users/*](images/08-aws-application-load-balancer/img-033.png)
+![Condition Path = /users/*](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/08-aws-application-load-balancer/img-033.png)
 
 Action → **Forward to target groups** → choose the target group (with optional weights and stickiness):
 
-![Action – forward to target group alb-tg](images/08-aws-application-load-balancer/img-034.png)
+![Action – forward to target group alb-tg](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/08-aws-application-load-balancer/img-034.png)
 
 ---
 

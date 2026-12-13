@@ -29,7 +29,7 @@
 
 With S3 presigned URLs ([10 · S3 Part 4](10d-aws-s3-part-4.md)), a download looks like this:
 
-![User in London gets presigned URL from server in Mumbai and downloads from S3 in Mumbai](images/11-aws-cloudfront/diagram-001.png)
+![User in London gets presigned URL from server in Mumbai and downloads from S3 in Mumbai](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/11-aws-cloudfront/diagram-001.png)
 
 Your server and the private S3 bucket are in **Mumbai**, and the **user is in London**. The problems:
 
@@ -77,7 +77,7 @@ User (London)   Edge location     Regional edge cache       Our server     Origi
  │◄───────────────────────│ return content
 ```
 
-![Sequence diagram: user → edge location → regional edge cache → origin with cache hit/miss](images/11-aws-cloudfront/diagram-004.png)
+![Sequence diagram: user → edge location → regional edge cache → origin with cache hit/miss](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/11-aws-cloudfront/diagram-004.png)
 
 - **First request (cache miss):** the data travels origin → regional edge cache → edge → user, and is cached along the way.
 - **Next requests (cache hit):** served from the **nearby edge**, which is fast and doesn't touch S3.
@@ -109,9 +109,9 @@ Because CloudFront becomes a **second door** into your private bucket, three big
 
 The same bucket as before (`conceptsbyshrayansh-demo`), with **Block all public access = On**:
 
-![Bucket objects: q3.csv, thumbnails/, video/](images/11-aws-cloudfront/img-001.png)
+![Bucket objects: q3.csv, thumbnails/, video/](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/11-aws-cloudfront/img-001.png)
 
-![Block all public access – On](images/11-aws-cloudfront/img-002.png)
+![Block all public access – On](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/11-aws-cloudfront/img-002.png)
 
 ### Step 2 – Create the distribution
 
@@ -121,11 +121,11 @@ The same bucket as before (`conceptsbyshrayansh-demo`), with **Block all public 
 
 Give the distribution a name (e.g. `cdn-demo`):
 
-![Create distribution – name cdn-demo, single website](images/11-aws-cloudfront/img-003.png)
+![Create distribution – name cdn-demo, single website](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/11-aws-cloudfront/img-003.png)
 
 **Choose the origin**, i.e. the source CloudFront fetches from on a **cache miss**: **Amazon S3** → your bucket.
 
-![Specify origin – Amazon S3, bucket, optional origin path](images/11-aws-cloudfront/img-004.png)
+![Specify origin – Amazon S3, bucket, optional origin path](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/11-aws-cloudfront/img-004.png)
 
 > **Origin path (optional):** if your files are under `java/image1.jpg` and you set origin path `/java`, clients just request `image1.jpg` and CloudFront automatically fetches `/java/image1.jpg`.
 
@@ -133,7 +133,7 @@ Give the distribution a name (e.g. `cdn-demo`):
 
 Tick **"Allow private S3 bucket access to CloudFront (Recommended)"**. This **adds a policy to the S3 bucket** saying that **this CloudFront distribution may perform GET** on that bucket.
 
-![Settings – allow private S3 bucket access to CloudFront, recommended origin and cache settings](images/11-aws-cloudfront/img-005.png)
+![Settings – allow private S3 bucket access to CloudFront, recommended origin and cache settings](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/11-aws-cloudfront/img-005.png)
 
 ### CloudFront authentication – OAC (Origin Access Control)
 
@@ -145,23 +145,23 @@ Tick **"Allow private S3 bucket access to CloudFront (Recommended)"**. This **ad
 
 **Web Application Firewall (WAF):** enable it if you want protection against common web attacks and bots (it's chargeable); otherwise leave it off for the demo.
 
-![Enable security – WAF on/off](images/11-aws-cloudfront/img-007.png)
+![Enable security – WAF on/off](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/11-aws-cloudfront/img-007.png)
 
 **Review and create** the distribution:
 
-![Review and create](images/11-aws-cloudfront/img-008.png)
+![Review and create](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/11-aws-cloudfront/img-008.png)
 
 ### Verify what was configured
 
 **1. OAC (CloudFront authentication).** The distribution's origin shows the **origin access control**:
 
-![Distribution origins – origin access OAC](images/11-aws-cloudfront/img-009.png)
+![Distribution origins – origin access OAC](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/11-aws-cloudfront/img-009.png)
 
-![OAC details – signing protocol SigV4, always sign requests](images/11-aws-cloudfront/img-010.png)
+![OAC details – signing protocol SigV4, always sign requests](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/11-aws-cloudfront/img-010.png)
 
 **2. S3 bucket policy (CloudFront authorization).** Open the bucket → **Permissions → Bucket policy**:
 
-![Bucket permissions – bucket policy](images/11-aws-cloudfront/img-011.png)
+![Bucket permissions – bucket policy](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/11-aws-cloudfront/img-011.png)
 
 ```json
 {
@@ -193,19 +193,19 @@ Tick **"Allow private S3 bucket access to CloudFront (Recommended)"**. This **ad
 
 Copy the **distribution domain name** (e.g. `d2vjpg2avflny.cloudfront.net`):
 
-![Distribution domain name](images/11-aws-cloudfront/img-013.png)
+![Distribution domain name](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/11-aws-cloudfront/img-013.png)
 
 **1st call** to `https://d2vjpg2avflny.cloudfront.net/q3.csv` returns the file, with response header **`X-Cache: Miss from cloudfront`**:
 
-![1st call – body q3 numbers1](images/11-aws-cloudfront/img-014.png)
+![1st call – body q3 numbers1](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/11-aws-cloudfront/img-014.png)
 
-![1st call headers – X-Cache: Miss from cloudfront, X-Amz-Cf-Pop DEL54-P6](images/11-aws-cloudfront/img-015.png)
+![1st call headers – X-Cache: Miss from cloudfront, X-Amz-Cf-Pop DEL54-P6](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/11-aws-cloudfront/img-015.png)
 
 **2nd call** returns **`X-Cache: Hit from cloudfront`**, much faster (25 ms vs 136 ms), plus an `Age` header (seconds the object has been in the cache):
 
-![2nd call – body](images/11-aws-cloudfront/img-016.png)
+![2nd call – body](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/11-aws-cloudfront/img-016.png)
 
-![2nd call headers – X-Cache: Hit from cloudfront, Age 19](images/11-aws-cloudfront/img-017.png)
+![2nd call headers – X-Cache: Hit from cloudfront, Age 19](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/11-aws-cloudfront/img-017.png)
 
 > `X-Amz-Cf-Pop` shows **which edge location** served the request (e.g. `DEL54` = Delhi).
 
@@ -242,17 +242,17 @@ openssl rsa -pubout -in cloudfront_private_key.pem -out cloudfront_public_key.pe
 
 Copy the public key (`pbcopy < cloudfront_public_key.pem` on macOS), then go to **CloudFront → Key management → Public keys → Create public key** and paste it:
 
-![Create public key – name client1, paste key](images/11-aws-cloudfront/img-020.png)
+![Create public key – name client1, paste key](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/11-aws-cloudfront/img-020.png)
 
-![Public key created – ID K3H2XII545C5ZW](images/11-aws-cloudfront/img-021.png)
+![Public key created – ID K3H2XII545C5ZW](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/11-aws-cloudfront/img-021.png)
 
 Note the **public key ID** (e.g. `K3H2XII545C5ZW`). This is the **key pair ID** your app will use.
 
 **Adding a public key isn't enough.** It must belong to a **key group**: **Key management → Key groups → Create key group** → select the public key:
 
-![Create key group – client1 with public key](images/11-aws-cloudfront/img-022.png)
+![Create key group – client1 with public key](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/11-aws-cloudfront/img-022.png)
 
-![Key group created](images/11-aws-cloudfront/img-023.png)
+![Key group created](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/11-aws-cloudfront/img-023.png)
 
 A key group can hold **many public keys** (up to 5), and you can have **many key groups**:
 
@@ -269,7 +269,7 @@ When a signed URL arrives, **which group** does CloudFront use, and **which publ
 
 By default there's only the **Default (`*`)** behavior, the fallback when no other path pattern matches. It has **Restrict viewer access = No**, so **no signed URL is required**.
 
-![Behaviors tab – only Default (*)](images/11-aws-cloudfront/img-024.png)
+![Behaviors tab – only Default (*)](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/11-aws-cloudfront/img-024.png)
 
 **Create a behavior:** **Behaviors → Create behavior**
 
@@ -277,15 +277,15 @@ By default there's only the **Default (`*`)** behavior, the fallback when no oth
 - Origin: your S3 bucket
 - Viewer protocol policy: Redirect HTTP to HTTPS
 
-![Create behavior – path pattern /thumbnails/*](images/11-aws-cloudfront/img-025.png)
+![Create behavior – path pattern /thumbnails/*](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/11-aws-cloudfront/img-025.png)
 
 - **Restrict viewer access: Yes** → **Trusted key groups** → select your key group (`client1`), the group to use when this pattern matches:
 
-![Restrict viewer access – Yes, trusted key groups client1](images/11-aws-cloudfront/img-026.png)
+![Restrict viewer access – Yes, trusted key groups client1](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/11-aws-cloudfront/img-026.png)
 
 - Cache policy: `CachingOptimized` (recommended for S3)
 
-![Cache key and origin requests – CachingOptimized](images/11-aws-cloudfront/img-027.png)
+![Cache key and origin requests – CachingOptimized](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/11-aws-cloudfront/img-027.png)
 
 Now the distribution has two behaviors, evaluated in order:
 
@@ -294,7 +294,7 @@ Now the distribution has two behaviors, evaluated in order:
 | 0 (first priority) | `/thumbnails/*` | ✅ Yes (key group `client1`) |
 | 1 (last, fallback) | `Default (*)` | ❌ No |
 
-![Behaviors – /thumbnails/* then Default (*)](images/11-aws-cloudfront/img-028.png)
+![Behaviors – /thumbnails/* then Default (*)](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/11-aws-cloudfront/img-028.png)
 
 **Which public key in the group?** The signed URL carries a **`Key-Pair-Id`** parameter (the public key ID). CloudFront uses **that** public key from the trusted key group to verify the signature.
 
@@ -323,9 +323,9 @@ cdn.signed-url-expiry-minutes=120
 cdn.private-key-path=/Users/<you>/cloudfront_private_key.pem
 ```
 
-![Distribution domain name](images/11-aws-cloudfront/img-029.png)
+![Distribution domain name](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/11-aws-cloudfront/img-029.png)
 
-![Public key ID](images/11-aws-cloudfront/img-030.png)
+![Public key ID](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/11-aws-cloudfront/img-030.png)
 
 **Controller**
 
@@ -413,15 +413,15 @@ https://d2vjpg2avflny.cloudfront.net/thumbnails/image1.png
   &Key-Pair-Id=K3H2XII545C5ZW
 ```
 
-![Postman – signed URL generated](images/11-aws-cloudfront/img-031.png)
+![Postman – signed URL generated](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/11-aws-cloudfront/img-031.png)
 
 Opening it in the browser shows the image ✅. Without the signature (or after `Expires`), CloudFront returns **403 Access Denied**.
 
-![Browser shows image via signed URL](images/11-aws-cloudfront/img-032.png)
+![Browser shows image via signed URL](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/11-aws-cloudfront/img-032.png)
 
 **Now access another file, `q3.csv`, without a signed URL:**
 
-![q3.csv works without signature](images/11-aws-cloudfront/img-033.png)
+![q3.csv works without signature](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/11-aws-cloudfront/img-033.png)
 
 It works, because `q3.csv` doesn't match `/thumbnails/*`. It falls into the **Default (`*`)** behavior, which has **Restrict viewer access = No**, so no signed URL is needed.
 
@@ -435,15 +435,15 @@ The URL `https://d2vjpg2avflny.cloudfront.net/...` doesn't reflect your brand. H
 
 **1.** **CloudFront → your distribution → General → Add domain**:
 
-![Distribution general settings – Add domain](images/11-aws-cloudfront/img-034.png)
+![Distribution general settings – Add domain](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/11-aws-cloudfront/img-034.png)
 
 **2.** Enter the custom domain you want, e.g. `cdn.xyzcompany.in`:
 
-![Configure domains – cdn-xyzcompany.in](images/11-aws-cloudfront/img-035.png)
+![Configure domains – cdn-xyzcompany.in](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/11-aws-cloudfront/img-035.png)
 
 **3.** **Create a TLS certificate** with **ACM** (AWS Certificate Manager). For CloudFront the certificate **must be in `us-east-1`**, and the console handles that.
 
-![Get TLS certificate – Create certificate](images/11-aws-cloudfront/img-036.png)
+![Get TLS certificate – Create certificate](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/11-aws-cloudfront/img-036.png)
 
 **4.** ACM gives you a **CNAME name and value**. Add that record at your **domain provider** (GoDaddy, Route 53, etc.). This proves to AWS that **you own the domain**. Once the record is added, validation happens automatically (until then it's **PENDING**).
 

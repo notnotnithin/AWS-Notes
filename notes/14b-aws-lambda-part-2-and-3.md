@@ -205,7 +205,7 @@ public class S3EventHandler implements RequestHandler<S3Event, String> {
 mvn clean package
 ```
 
-![target/ folder: original-xxx.jar (only your classes) and xxx.jar (shaded: classes + dependencies)](images/14b-aws-lambda-part-2-and-3/img-002.png)
+![target/ folder: original-xxx.jar (only your classes) and xxx.jar (shaded: classes + dependencies)](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/14b-aws-lambda-part-2-and-3/img-002.png)
 
 - `original-lambda-function-0.0.1-SNAPSHOT.jar` → what Maven originally created (**only your classes**)
 - `lambda-function-0.0.1-SNAPSHOT.jar` → what Shade generated (**your classes + `aws-lambda-java-core` + `aws-lambda-java-events`**). **Deploy this one.**
@@ -214,7 +214,7 @@ mvn clean package
 
 **Lambda → Functions → Create function**
 
-![Lambda – Create function](images/14b-aws-lambda-part-2-and-3/img-003.png)
+![Lambda – Create function](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/14b-aws-lambda-part-2-and-3/img-003.png)
 
 - **Author from scratch** → function name (e.g. `conceptsbyshrayansh-pojo`)
 - **Runtime:** **Java 21**
@@ -222,11 +222,11 @@ mvn clean package
 
 Under **Additional settings** you'll find options like **custom execution role**, ARM64 architecture, function URL and VPC:
 
-![Additional settings – custom execution role, architecture, function URL, VPC](images/14b-aws-lambda-part-2-and-3/img-004.png)
+![Additional settings – custom execution role, architecture, function URL, VPC](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/14b-aws-lambda-part-2-and-3/img-004.png)
 
 **Execution role:** by default AWS **automatically creates a role** with basic execution permissions, but you can create your own:
 
-![Execution role – create a new role with basic Lambda permissions](images/14b-aws-lambda-part-2-and-3/img-005.png)
+![Execution role – create a new role with basic Lambda permissions](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/14b-aws-lambda-part-2-and-3/img-005.png)
 
 A role has two parts:
 
@@ -235,53 +235,53 @@ A role has two parts:
 
 Double-check the role was created: **IAM → Roles**:
 
-![IAM Roles – the new role](images/14b-aws-lambda-part-2-and-3/img-006.png)
+![IAM Roles – the new role](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/14b-aws-lambda-part-2-and-3/img-006.png)
 
-![Role trust relationship – lambda.amazonaws.com](images/14b-aws-lambda-part-2-and-3/img-007.png)
+![Role trust relationship – lambda.amazonaws.com](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/14b-aws-lambda-part-2-and-3/img-007.png)
 
-![Role permissions](images/14b-aws-lambda-part-2-and-3/img-008.png)
+![Role permissions](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/14b-aws-lambda-part-2-and-3/img-008.png)
 
-![AWSLambdaBasicExecutionRole – CloudWatch Logs write](images/14b-aws-lambda-part-2-and-3/img-009.png)
+![AWSLambdaBasicExecutionRole – CloudWatch Logs write](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/14b-aws-lambda-part-2-and-3/img-009.png)
 
 ### Upload the JAR and set the handler
 
 Open the function you created:
 
-![Functions list](images/14b-aws-lambda-part-2-and-3/img-010.png)
+![Functions list](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/14b-aws-lambda-part-2-and-3/img-010.png)
 
 **Code → Upload from → .zip or .jar file** → select the **shaded** JAR:
 
-![Code source – Update from .zip or .jar file](images/14b-aws-lambda-part-2-and-3/img-011.png)
+![Code source – Update from .zip or .jar file](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/14b-aws-lambda-part-2-and-3/img-011.png)
 
-![Upload the jar](images/14b-aws-lambda-part-2-and-3/img-012.png)
+![Upload the jar](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/14b-aws-lambda-part-2-and-3/img-012.png)
 
 **Runtime settings → Edit → Handler.** Give the **handler path**, because one JAR can contain **multiple handlers**. The format is `package.ClassName::methodName`, e.g. `com.concepts.lambda.PojoHandler::handleRequest`.
 
-![Runtime settings – handler example.Hello::handleRequest (default)](images/14b-aws-lambda-part-2-and-3/img-013.png)
+![Runtime settings – handler example.Hello::handleRequest (default)](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/14b-aws-lambda-part-2-and-3/img-013.png)
 
-![Edit runtime settings – handler com.concepts.lambda.PojoHandler::handleRequest](images/14b-aws-lambda-part-2-and-3/img-014.png)
+![Edit runtime settings – handler com.concepts.lambda.PojoHandler::handleRequest](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/14b-aws-lambda-part-2-and-3/img-014.png)
 
 **Update memory and timeout:** **Configuration → General configuration → Edit** (e.g. 512 MB, 15 s). Defaults are 128 MB and 3 s, which is usually too low for Java.
 
-![General configuration – memory 512 MB, timeout 15 s](images/14b-aws-lambda-part-2-and-3/img-015.png)
+![General configuration – memory 512 MB, timeout 15 s](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/14b-aws-lambda-part-2-and-3/img-015.png)
 
 ### Test from the console
 
 **Test** tab → create a test event `{"orderId": "1001"}` → invocation type **Synchronous** → **Test**:
 
-![Test event JSON {"orderId":"1001"}](images/14b-aws-lambda-part-2-and-3/img-016.png)
+![Test event JSON {"orderId":"1001"}](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/14b-aws-lambda-part-2-and-3/img-016.png)
 
 Check the response: `{"orderId":"1001","status":"ACCEPTED"}`, plus a summary (duration, billed duration, memory used, **init duration**):
 
-![Execution succeeded – response and summary with Init duration](images/14b-aws-lambda-part-2-and-3/img-017.png)
+![Execution succeeded – response and summary with Init duration](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/14b-aws-lambda-part-2-and-3/img-017.png)
 
 **CloudWatch logs:** **Monitor → View CloudWatch logs** → log group `/aws/lambda/<function>` → log stream:
 
-![Monitor tab – View CloudWatch logs](images/14b-aws-lambda-part-2-and-3/img-018.png)
+![Monitor tab – View CloudWatch logs](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/14b-aws-lambda-part-2-and-3/img-018.png)
 
-![Log group and log streams](images/14b-aws-lambda-part-2-and-3/img-019.png)
+![Log group and log streams](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/14b-aws-lambda-part-2-and-3/img-019.png)
 
-![Log events: INIT_START, START, Order 1001, END, REPORT with Init Duration](images/14b-aws-lambda-part-2-and-3/img-020.png)
+![Log events: INIT_START, START, Order 1001, END, REPORT with Init Duration](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/14b-aws-lambda-part-2-and-3/img-020.png)
 
 - `INIT_START` → a **cold start** happened (a new environment was initialised)
 - `Order 1001` → what your code printed
@@ -289,7 +289,7 @@ Check the response: `{"orderId":"1001","status":"ACCEPTED"}`, plus a summary (du
 
 Now wait a while, then send **two events back to back**: `{"orderId":"1002"}` and `{"orderId":"1003"}`:
 
-![Logs: first event has INIT_START (cold), second reuses environment (warm, no Init Duration)](images/14b-aws-lambda-part-2-and-3/img-021.png)
+![Logs: first event has INIT_START (cold), second reuses environment (warm, no Init Duration)](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/14b-aws-lambda-part-2-and-3/img-021.png)
 
 - `1002` → **cold start** (`INIT_START`, `Init Duration` present)
 - `1003` → **warm start**: the same environment was reused, with **no `INIT_START`** and **much lower duration** (1.56 ms vs 65 ms)
@@ -313,17 +313,17 @@ $LATEST (mutable) ──publish──► Version 1 (frozen) ◄── Alias: UAT
 
 **Create a version:** **Versions → Publish new version** → optional description → **Publish**:
 
-![Versions tab – Publish new version](images/14b-aws-lambda-part-2-and-3/img-022.png)
+![Versions tab – Publish new version](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/14b-aws-lambda-part-2-and-3/img-022.png)
 
-![Publish new version from $LATEST](images/14b-aws-lambda-part-2-and-3/img-023.png)
+![Publish new version from $LATEST](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/14b-aws-lambda-part-2-and-3/img-023.png)
 
-![Version 1 created](images/14b-aws-lambda-part-2-and-3/img-024.png)
+![Version 1 created](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/14b-aws-lambda-part-2-and-3/img-024.png)
 
 **Create an alias:** **Aliases → Create alias** → name `prod` → **select the version** it points to (1):
 
-![Aliases tab – Create alias](images/14b-aws-lambda-part-2-and-3/img-025.png)
+![Aliases tab – Create alias](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/14b-aws-lambda-part-2-and-3/img-025.png)
 
-![Create alias prod → version 1](images/14b-aws-lambda-part-2-and-3/img-026.png)
+![Create alias prod → version 1](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/14b-aws-lambda-part-2-and-3/img-026.png)
 
 **Invoking a specific variant:**
 
@@ -411,7 +411,7 @@ Your Spring Boot app uses the IAM user's access keys, so the **user must be allo
 
 The trailing `*` also covers qualified ARNs like `…:pojo:prod` and `…:pojo:1`.
 
-![IAM user with LambdaInvokeAccess inline policy](images/14b-aws-lambda-part-2-and-3/img-027.png)
+![IAM user with LambdaInvokeAccess inline policy](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/14b-aws-lambda-part-2-and-3/img-027.png)
 
 ### Step 2 – Dependency
 
@@ -534,15 +534,15 @@ public class LambdaInvokerService {
 
 Create a new Lambda function (e.g. `conceptsbyshrayansh-s3`), upload the JAR and set the handler to the **`S3EventHandler`** (`com.concepts.lambda.S3EventHandler::handleRequest`):
 
-![Create function conceptsbyshrayansh-s3](images/14b-aws-lambda-part-2-and-3/img-028.png)
+![Create function conceptsbyshrayansh-s3](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/14b-aws-lambda-part-2-and-3/img-028.png)
 
-![Runtime settings – S3EventHandler::handleRequest](images/14b-aws-lambda-part-2-and-3/img-029.png)
+![Runtime settings – S3EventHandler::handleRequest](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/14b-aws-lambda-part-2-and-3/img-029.png)
 
 ### Step 2 – Create the trigger
 
 **Lambda function → Configuration → Triggers → Add trigger**:
 
-![Configuration – Triggers – Add trigger](images/14b-aws-lambda-part-2-and-3/img-030.png)
+![Configuration – Triggers – Add trigger](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/14b-aws-lambda-part-2-and-3/img-030.png)
 
 - **Source:** S3
 - **Bucket:** your bucket (must be in the **same Region** as the function)
@@ -550,25 +550,25 @@ Create a new Lambda function (e.g. `conceptsbyshrayansh-s3`), upload the JAR and
 - **Prefix:** `uploads/`, so only objects created in this folder start the function
 - **Recursive invocation:** acknowledge the warning. If your function **writes back** to the same bucket/prefix, it would trigger itself in an **infinite loop**, so write outputs to a different bucket or prefix.
 
-![Add trigger – S3 bucket, all object create events, prefix uploads/, recursive invocation acknowledgement](images/14b-aws-lambda-part-2-and-3/img-031.png)
+![Add trigger – S3 bucket, all object create events, prefix uploads/, recursive invocation acknowledgement](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/14b-aws-lambda-part-2-and-3/img-031.png)
 
 That's it. Two things were configured automatically:
 
 **At the Lambda function → Configuration → Permissions:** a **resource-based policy** letting **S3 invoke** this function (only from your bucket and account):
 
-![Resource-based policy: s3.amazonaws.com may lambda:InvokeFunction, conditions SourceAccount and SourceArn](images/14b-aws-lambda-part-2-and-3/img-032.png)
+![Resource-based policy: s3.amazonaws.com may lambda:InvokeFunction, conditions SourceAccount and SourceArn](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/14b-aws-lambda-part-2-and-3/img-032.png)
 
 **At the S3 bucket → Properties → Event notifications:** S3 now **knows where to push** the event:
 
-![S3 bucket event notification → Lambda function, prefix uploads/](images/14b-aws-lambda-part-2-and-3/img-033.png)
+![S3 bucket event notification → Lambda function, prefix uploads/](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/14b-aws-lambda-part-2-and-3/img-033.png)
 
 **Test:** upload any object into the bucket's `uploads/` folder:
 
-![Upload object into uploads/](images/14b-aws-lambda-part-2-and-3/img-034.png)
+![Upload object into uploads/](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/14b-aws-lambda-part-2-and-3/img-034.png)
 
 The Lambda logs show the function ran:
 
-![Logs: INIT_START, START, inside S3EventHandler, END, REPORT](images/14b-aws-lambda-part-2-and-3/img-035.png)
+![Logs: INIT_START, START, inside S3EventHandler, END, REPORT](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/14b-aws-lambda-part-2-and-3/img-035.png)
 
 ### Asynchronous retries and failure handling
 
@@ -576,7 +576,7 @@ The Lambda logs show the function ran:
 
 **Lambda function → Configuration → Asynchronous invocation**:
 
-![Asynchronous invocation – default values: max age 6h, retry attempts 2, no DLQ](images/14b-aws-lambda-part-2-and-3/img-036.png)
+![Asynchronous invocation – default values: max age 6h, retry attempts 2, no DLQ](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/14b-aws-lambda-part-2-and-3/img-036.png)
 
 | Setting | Default | Meaning |
 |---|---|---|
@@ -586,7 +586,7 @@ The Lambda logs show the function ran:
 
 Click **Edit** and configure the **DLQ** (creating an SQS queue is covered in [12 · SQS](12-aws-sqs.md#aws-console-setup)). Remember to give the **execution role** permission to send to that queue.
 
-![Edit asynchronous invocation – choose DLQ](images/14b-aws-lambda-part-2-and-3/img-037.png)
+![Edit asynchronous invocation – choose DLQ](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/14b-aws-lambda-part-2-and-3/img-037.png)
 
 ---
 
@@ -597,7 +597,7 @@ Set up the trigger the same way as for S3, but internally the **Lambda poller (e
 **1. Add the trigger:** **Lambda → your function → Add trigger → SQS → select the queue → Add.**
 Options: **batch size** (e.g. 10), **batch window**, **Report batch item failures** ✅, maximum concurrency.
 
-![Add trigger – SQS queue, batch size](images/14b-aws-lambda-part-2-and-3/img-038.png)
+![Add trigger – SQS queue, batch size](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/14b-aws-lambda-part-2-and-3/img-038.png)
 
 **2. Handle the batch.** Lambda receives messages **in batches**, so **always iterate** in your handler. Return **partial failures** so only failed messages are retried:
 
@@ -641,7 +641,7 @@ public class SqsHandler implements RequestHandler<SQSEvent, SQSBatchResponse> {
 
 (The AWS managed policy **`AWSLambdaSQSQueueExecutionRole`** contains exactly these, plus CloudWatch Logs.)
 
-![Execution role with SQS permissions](images/14b-aws-lambda-part-2-and-3/img-039.png)
+![Execution role with SQS permissions](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/14b-aws-lambda-part-2-and-3/img-039.png)
 
 > For SQS, it's the **execution role** (outbound: "what the Lambda can do") that needs permissions, because **Lambda pulls** from the queue. For S3/SNS (push), the **resource-based policy** (inbound: "who can invoke") is what matters.
 

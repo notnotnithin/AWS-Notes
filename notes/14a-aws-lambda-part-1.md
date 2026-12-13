@@ -80,7 +80,7 @@ Event source                     Lambda service                       Execution 
    │◄── result goes back (only for a synchronous call)                    │
 ```
 
-![Sequence: event source → Lambda service → execution environment → result](images/14a-aws-lambda-part-1/img-001.png)
+![Sequence: event source → Lambda service → execution environment → result](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/14a-aws-lambda-part-1/img-001.png)
 
 ---
 
@@ -99,7 +99,7 @@ It includes:
 
 **One environment executes one invocation at a time.**
 
-![Execution environment: OS → Java runtime → handler; /var/task (your JAR), /tmp (disk), memory (your setting), CPU grows with memory](images/14a-aws-lambda-part-1/img-002.png)
+![Execution environment: OS → Java runtime → handler; /var/task (your JAR), /tmp (disk), memory (your setting), CPU grows with memory](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/14a-aws-lambda-part-1/img-002.png)
 
 | Inside the environment | Notes |
 |---|---|
@@ -174,7 +174,7 @@ Lambda service       Environment A                  Environment B
   Event 2 ──────────────────────────────────────────► (COLD: B created) → done
 ```
 
-![Two simultaneous events create two environments](images/14a-aws-lambda-part-1/img-004.png)
+![Two simultaneous events create two environments](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/14a-aws-lambda-part-1/img-004.png)
 
 Two events **overlapping in time** → **two environments**. An environment takes **one event at a time**, so a second one is created while the first is busy. Afterwards, both remain available for reuse.
 

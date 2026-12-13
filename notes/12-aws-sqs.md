@@ -34,7 +34,7 @@
 Producer ──► [ SQS queue: Message1 | Message2 | Message3 ] ◄── Worker (consumer) reads at its own pace
 ```
 
-![Producer → SQS queue with messages → worker reads at its own pace](images/12-aws-sqs/diagram-001.png)
+![Producer → SQS queue with messages → worker reads at its own pace](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/12-aws-sqs/diagram-001.png)
 
 A **message** is a small piece of data (usually JSON), **up to 1 MiB** (2²⁰ bytes):
 
@@ -69,7 +69,7 @@ Producer               SQS Queue                     Worker
    │                      │ (deleted)
 ```
 
-![Sequence: sendMessage → AVAILABLE → poll → IN-FLIGHT → process → delete](images/12-aws-sqs/diagram-002.png)
+![Sequence: sendMessage → AVAILABLE → poll → IN-FLIGHT → process → delete](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/12-aws-sqs/diagram-002.png)
 
 ### 1. Message states
 
@@ -120,7 +120,7 @@ Worker2 CRASHES 💥
 Any worker polls → gets M2                     → M2 IN-FLIGHT again (30 s)
 ```
 
-![Sequence with two workers: M1 processed and deleted, worker2 crashes, M2 becomes available again](images/12-aws-sqs/diagram-004.png)
+![Sequence with two workers: M1 processed and deleted, worker2 crashes, M2 becomes available again](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/12-aws-sqs/diagram-004.png)
 
 - **Workers don't coordinate with each other.** The **visibility timeout alone** ensures that two workers don't normally get the same message at the same time.
 - That's why you must **delete a message only when the job is finished**, **not when the worker accepts it**. If you delete first and then crash, the work is lost.
@@ -234,7 +234,7 @@ Worker2 receives M1 → also processes it → BOTH workers process the same mess
           done → DeleteMessage
 ```
 
-![Heartbeat: ChangeMessageVisibility every 15 seconds](images/12-aws-sqs/diagram-010.png)
+![Heartbeat: ChangeMessageVisibility every 15 seconds](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/12-aws-sqs/diagram-010.png)
 
 > 📝 Each `ChangeMessageVisibility` call **resets** the deadline to *N seconds **from the call***. It **doesn't add** N seconds to the previous deadline. (The total can't exceed 12 hours from the original receive.)
 
@@ -255,7 +255,7 @@ Worker ── ReceiveMessage (MaxNumberOfMessages = 10) ──► Queue
 Worker ── DeleteMessageBatch (only the ones that succeeded) ──► Queue
 ```
 
-![Batch APIs: SendMessageBatch, ReceiveMessage up to 10, DeleteMessageBatch](images/12-aws-sqs/diagram-012.png)
+![Batch APIs: SendMessageBatch, ReceiveMessage up to 10, DeleteMessageBatch](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/12-aws-sqs/diagram-012.png)
 
 Batching **reduces API calls and cost** and **increases throughput** (especially for FIFO).
 
@@ -271,7 +271,7 @@ App (Spring Boot) ──┤
                     └─► conceptsbyshrayansh-orders.fifo    ──after 3 failed tries──► conceptsbyshrayansh-orders-dlq.fifo  (FIFO)
 ```
 
-![App → standard queue → DLQ, and FIFO queue → FIFO DLQ](images/12-aws-sqs/diagram-011.png)
+![App → standard queue → DLQ, and FIFO queue → FIFO DLQ](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/12-aws-sqs/diagram-011.png)
 
 > A FIFO queue name **must end with `.fifo`**.
 
@@ -283,9 +283,9 @@ Select the right Region → **SQS → Create queue**: choose the type (**Standar
 
 > ⚠️ You **can't change the queue type** after creating it.
 
-![Create queue – FIFO type, name ...-dlq.fifo](images/12-aws-sqs/img-001.png)
+![Create queue – FIFO type, name ...-dlq.fifo](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/12-aws-sqs/img-001.png)
 
-![Create queue – Standard type and configuration](images/12-aws-sqs/img-002.png)
+![Create queue – Standard type and configuration](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/12-aws-sqs/img-002.png)
 
 **Configuration fields:**
 
@@ -298,40 +298,40 @@ Select the right Region → **SQS → Create queue**: choose the type (**Standar
 | **Receive message wait time** | Short polling (0) or long polling (1–20 s) |
 | **Content-based deduplication** *(FIFO)* | **On**: SQS generates `MessageDeduplicationId` by **hashing the body**. **Off** (default): set the dedup ID yourself (e.g. `orderId`) |
 
-![FIFO configuration incl. content-based deduplication](images/12-aws-sqs/img-003.png)
+![FIFO configuration incl. content-based deduplication](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/12-aws-sqs/img-003.png)
 
-![Queue configuration settings](images/12-aws-sqs/img-004.png)
+![Queue configuration settings](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/12-aws-sqs/img-004.png)
 
-![More configuration](images/12-aws-sqs/img-005.png)
+![More configuration](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/12-aws-sqs/img-005.png)
 
-![Encryption / access policy](images/12-aws-sqs/img-006.png)
+![Encryption / access policy](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/12-aws-sqs/img-006.png)
 
 **Redrive allow policy & DLQ settings** (both must be satisfied, like an **AND** condition):
 
 1. **Redrive allow policy:** **which source queues** may use **this queue as their DLQ**. Default: **allow all**. To restrict it, enable it and select the specific queue (the main queue doesn't exist yet, so keep the default).
 2. **Dead-letter queue:** (on the main queue) select the DLQ to use.
 
-![Redrive allow policy](images/12-aws-sqs/img-007.png)
+![Redrive allow policy](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/12-aws-sqs/img-007.png)
 
 Both DLQs are created:
 
-![Both DLQs listed](images/12-aws-sqs/img-008.png)
+![Both DLQs listed](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/12-aws-sqs/img-008.png)
 
 ### Step 2 – Create the main queues and attach the DLQs
 
 **SQS → Create queue** → `conceptsbyshrayansh-orders-queue` (Standard) and `conceptsbyshrayansh-orders.fifo` (FIFO). Use **long polling** (e.g. receive wait time 20 s).
 
-![Create main FIFO queue](images/12-aws-sqs/img-009.png)
+![Create main FIFO queue](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/12-aws-sqs/img-009.png)
 
-![Create main Standard queue](images/12-aws-sqs/img-011.png)
+![Create main Standard queue](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/12-aws-sqs/img-011.png)
 
-![Main queue configuration – long polling](images/12-aws-sqs/img-010.png)
+![Main queue configuration – long polling](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/12-aws-sqs/img-010.png)
 
-![Main queue configuration](images/12-aws-sqs/img-012.png)
+![Main queue configuration](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/12-aws-sqs/img-012.png)
 
 **Dead-letter queue → Enabled** → choose the matching DLQ → **Maximum receives = 3**:
 
-![Attach DLQ with maximum receives 3](images/12-aws-sqs/img-013.png)
+![Attach DLQ with maximum receives 3](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/12-aws-sqs/img-013.png)
 
 ---
 
@@ -339,51 +339,51 @@ Both DLQs are created:
 
 Open the Standard main queue → **Send and receive messages**:
 
-![Queue page – Send and receive messages](images/12-aws-sqs/img-014.png)
+![Queue page – Send and receive messages](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/12-aws-sqs/img-014.png)
 
-![Send message / receive messages panels](images/12-aws-sqs/img-015.png)
+![Send message / receive messages panels](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/12-aws-sqs/img-015.png)
 
 ### Use case 1 – no messages, polling happens
 
 Click **Poll for messages**. The console **keeps waiting for the polling duration**, then says there are no messages (long polling in action).
 
-![Polling with no messages](images/12-aws-sqs/img-016.png)
+![Polling with no messages](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/12-aws-sqs/img-016.png)
 
 ### Use case 2 – worker failure → DLQ
 
 Send `{"orderId":1001}` → **poll** → **don't delete** → wait for the visibility timeout → **poll again**. The undeleted message **reappears**, and its **receive count** goes up.
 
-![Send {"orderId":1001}](images/12-aws-sqs/img-017.png)
+![Send {"orderId":1001}](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/12-aws-sqs/img-017.png)
 
 **1st poll** (receive count 1):
 
-![1st poll – receive count 1](images/12-aws-sqs/img-018.png)
+![1st poll – receive count 1](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/12-aws-sqs/img-018.png)
 
 **2nd poll**, not deleted (receive count 2):
 
-![2nd poll – receive count 2](images/12-aws-sqs/img-019.png)
+![2nd poll – receive count 2](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/12-aws-sqs/img-019.png)
 
 **3rd poll**, not deleted (receive count 3):
 
-![3rd poll – receive count 3](images/12-aws-sqs/img-020.png)
+![3rd poll – receive count 3](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/12-aws-sqs/img-020.png)
 
 Finally the message is **moved to the DLQ** (receive limit crossed):
 
-![Message now in DLQ](images/12-aws-sqs/img-021.png)
+![Message now in DLQ](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/12-aws-sqs/img-021.png)
 
 ### Redrive from the DLQ
 
 Open the **DLQ → Start DLQ redrive**:
 
-![DLQ – Start DLQ redrive](images/12-aws-sqs/img-022.png)
+![DLQ – Start DLQ redrive](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/12-aws-sqs/img-022.png)
 
 Choose **redrive to source queue(s)** (back where it came from) or to a **custom destination** queue:
 
-![DLQ redrive options](images/12-aws-sqs/img-023.png)
+![DLQ redrive options](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/12-aws-sqs/img-023.png)
 
 Check the **main (source) queue**: the message is back ✅
 
-![Main queue has the message again](images/12-aws-sqs/img-024.png)
+![Main queue has the message again](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/12-aws-sqs/img-024.png)
 
 The FIFO queue can be tested from the console the same way (you must enter a **message group ID**, and a dedup ID if content-based dedup is off).
 
@@ -395,9 +395,9 @@ The FIFO queue can be tested from the console the same way (you must enter a **m
 
 Attach **`AmazonSQSFullAccess`** (for the demo):
 
-![IAM user – add permissions](images/12-aws-sqs/img-025.png)
+![IAM user – add permissions](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/12-aws-sqs/img-025.png)
 
-![Attach AmazonSQSFullAccess](images/12-aws-sqs/img-026.png)
+![Attach AmazonSQSFullAccess](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/12-aws-sqs/img-026.png)
 
 Or, better, an **inline least-privilege policy**:
 

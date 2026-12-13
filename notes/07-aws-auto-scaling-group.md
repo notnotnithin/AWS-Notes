@@ -22,7 +22,7 @@
 
 In [06 · EC2](06-aws-ec2.md) you set up the following:
 
-![One EC2 in a public subnet, routed to the internet gateway](images/07-aws-auto-scaling-group/diagram-001.png)
+![One EC2 in a public subnet, routed to the internet gateway](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/07-aws-auto-scaling-group/diagram-001.png)
 
 1. Launched **one EC2 instance** in a public subnet: AMI → instance type → key pair → network settings → storage.
 2. SSH'd in and **installed Java 17** (`sudo yum install -y java-17-amazon-corretto-devel`).
@@ -99,20 +99,20 @@ Set up the **template first**, then create the ASG.
 
 **AWS Console → EC2 → Instances**, and select the existing instance where Spring Boot is working.
 
-![EC2 instances – select my-ec2](images/07-aws-auto-scaling-group/img-007.png)
+![EC2 instances – select my-ec2](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/07-aws-auto-scaling-group/img-007.png)
 
 ### Step 2 – Create an image (AMI)
 
 **Actions → Image and templates → Create image**
 
-![Actions → Image and templates → Create image](images/07-aws-auto-scaling-group/img-008.png)
+![Actions → Image and templates → Create image](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/07-aws-auto-scaling-group/img-008.png)
 
 | Field | Value |
 |---|---|
 | Image name | `myapp-ami-v1` |
 | Image description | AMI with JDK and Spring Boot application configured as service |
 
-![Create image form](images/07-aws-auto-scaling-group/img-009.png)
+![Create image form](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/07-aws-auto-scaling-group/img-009.png)
 
 > By default AWS **reboots** the instance while creating the image, so the disk snapshot is consistent.
 
@@ -120,7 +120,7 @@ Set up the **template first**, then create the ASG.
 
 **EC2 → AMIs**: wait until the status changes from *Pending* to **Available**. This can take a few minutes.
 
-![AMI summary – status pending → available](images/07-aws-auto-scaling-group/img-010.png)
+![AMI summary – status pending → available](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/07-aws-auto-scaling-group/img-010.png)
 
 ### Step 4 – Create a launch template
 
@@ -137,11 +137,11 @@ Set up the **template first**, then create the ASG.
 | Network settings → Subnet | **Don't include in launch template**. You'll choose subnets and AZs in the ASG |
 | Security group | One that **allows inbound 8080** |
 
-![Create launch template – name, description, Auto Scaling guidance, My AMIs](images/07-aws-auto-scaling-group/img-011.png)
+![Create launch template – name, description, Auto Scaling guidance, My AMIs](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/07-aws-auto-scaling-group/img-011.png)
 
-![Instance type, key pair, network settings (subnet not included), security group](images/07-aws-auto-scaling-group/img-012.png)
+![Instance type, key pair, network settings (subnet not included), security group](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/07-aws-auto-scaling-group/img-012.png)
 
-![Storage and Create launch template](images/07-aws-auto-scaling-group/img-013.png)
+![Storage and Create launch template](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/07-aws-auto-scaling-group/img-013.png)
 
 The template is ready. Now create the ASG.
 
@@ -154,7 +154,7 @@ The template is ready. Now create the ASG.
 | Group name | `myapp-asg-demo` |
 | Launch template | `myapp-lt-v1` (version: Default) |
 
-![Choose launch template](images/07-aws-auto-scaling-group/img-014.png)
+![Choose launch template](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/07-aws-auto-scaling-group/img-014.png)
 
 **Choose the VPC and subnets:**
 
@@ -162,13 +162,13 @@ The template is ready. Now create the ASG.
 - Select **at least two subnets in two different AZs**, e.g. `ap-south-1a` and `ap-south-1b`.
 - **AZ distribution:** *Balanced best effort*. If launches fail in one AZ, the ASG tries another healthy AZ.
 
-![Network – VPC and two subnets in different AZs](images/07-aws-auto-scaling-group/img-015.png)
+![Network – VPC and two subnets in different AZs](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/07-aws-auto-scaling-group/img-015.png)
 
 ---
 
 ## Group size: desired, minimum, maximum
 
-![Desired 3, min 2, max 5, target tracking policy on average CPU 50%](images/07-aws-auto-scaling-group/img-016.png)
+![Desired 3, min 2, max 5, target tracking policy on average CPU 50%](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/07-aws-auto-scaling-group/img-016.png)
 
 | Setting | Meaning | Example |
 |---|---|---|
@@ -202,17 +202,17 @@ The example uses a **target tracking scaling policy** with **Average CPU utilisa
 
 The ASG shows **3 instances, all healthy**, at desired capacity:
 
-![Auto Scaling groups – myapp-asg-demo, 3 instances, 3/3 healthy](images/07-aws-auto-scaling-group/img-017.png)
+![Auto Scaling groups – myapp-asg-demo, 3 instances, 3/3 healthy](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/07-aws-auto-scaling-group/img-017.png)
 
 The EC2 list now shows **three instances spread across AZs**:
 
-![EC2 instances – 3 running across ap-south-1a and 1b](images/07-aws-auto-scaling-group/img-018.png)
+![EC2 instances – 3 running across ap-south-1a and 1b](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/07-aws-auto-scaling-group/img-018.png)
 
 Each one serves the app, because it was built from your custom AMI:
 
-![Instance 1 serving Hi all](images/07-aws-auto-scaling-group/img-019.png)
+![Instance 1 serving Hi all](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/07-aws-auto-scaling-group/img-019.png)
 
-![Instance 2 serving Hi all](images/07-aws-auto-scaling-group/img-020.png)
+![Instance 2 serving Hi all](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/07-aws-auto-scaling-group/img-020.png)
 
 **Test self-healing:** terminate one instance. After a short while, the ASG detects it and **launches a replacement** automatically.
 

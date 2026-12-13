@@ -96,7 +96,7 @@ With 2 extra subnet bits (/23 → /25) you get **4 subnets** of 128 IPs each:
 | Subnet-3 | `192.168.1.0/25` | 192.168.1.0 – 192.168.1.127 | 128 |
 | Subnet-4 | `192.168.1.128/25` | 192.168.1.128 – 192.168.1.255 | 128 |
 
-![Subnet CIDR table with binary ranges](images/04b-aws-networking-part-2/diagram-002.png)
+![Subnet CIDR table with binary ranges](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/04b-aws-networking-part-2/diagram-002.png)
 
 > ⚠️ **AWS reserves 5 IPs in every subnet.** In `192.168.0.0/25`:
 > `.0` network address · `.1` VPC router · `.2` DNS · `.3` reserved for future use · `.127` broadcast
@@ -131,7 +131,7 @@ AWS Region
     │             Private route table:  0.0.0.0/0 → nat-1ab1c ──► NAT ─┘
 ```
 
-![Target architecture: VPC with public subnet + NAT GW in AZ-1a, private subnet + EC2 in AZ-1b, IGW](images/04b-aws-networking-part-2/diagram-013.png)
+![Target architecture: VPC with public subnet + NAT GW in AZ-1a, private subnet + EC2 in AZ-1b, IGW](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/04b-aws-networking-part-2/diagram-013.png)
 
 *(Blue circle = NAT Gateway, red circle = Internet Gateway.)*
 
@@ -145,11 +145,11 @@ AWS Region
 
 Go to **All services → VPC**.
 
-![VPC service in console](images/04b-aws-networking-part-2/img-001.png)
+![VPC service in console](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/04b-aws-networking-part-2/img-001.png)
 
 Create the VPC in your chosen Region: click **Create VPC**.
 
-![Create VPC](images/04b-aws-networking-part-2/img-002.png)
+![Create VPC](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/04b-aws-networking-part-2/img-002.png)
 
 Fill in the details:
 
@@ -157,43 +157,43 @@ Fill in the details:
 - **Name:** e.g. `my-vpc`
 - **IPv4 CIDR:** `192.168.0.0/23` → about **512 IPs**
 
-![VPC settings – VPC only, name, CIDR](images/04b-aws-networking-part-2/img-003.png)
+![VPC settings – VPC only, name, CIDR](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/04b-aws-networking-part-2/img-003.png)
 
 The VPC is created. Notice the **main (default) route table** that was created with it:
 
-![VPC created](images/04b-aws-networking-part-2/img-004.png)
+![VPC created](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/04b-aws-networking-part-2/img-004.png)
 
-![Main route table with local route](images/04b-aws-networking-part-2/img-005.png)
+![Main route table with local route](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/04b-aws-networking-part-2/img-005.png)
 
 ### Step 2 – Create the subnets
 
 Go to **VPC → Subnets → Create subnet**.
 
-![Subnets page](images/04b-aws-networking-part-2/img-006.png)
+![Subnets page](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/04b-aws-networking-part-2/img-006.png)
 
-![Create subnet button](images/04b-aws-networking-part-2/img-007.png)
+![Create subnet button](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/04b-aws-networking-part-2/img-007.png)
 
 Select the **VPC** in which this subnet should be created:
 
-![Select VPC](images/04b-aws-networking-part-2/img-008.png)
+![Select VPC](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/04b-aws-networking-part-2/img-008.png)
 
 **Public subnet:** name → **AZ** (e.g. `ap-south-1a`) → subnet CIDR `192.168.0.0/25` → **Create subnet**.
 
-![Public subnet – name, AZ, CIDR](images/04b-aws-networking-part-2/img-009.png)
+![Public subnet – name, AZ, CIDR](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/04b-aws-networking-part-2/img-009.png)
 
 Because it's a **public** subnet, any EC2 instance launched in it should **automatically get a public IPv4 address**, which it uses to talk through the Internet Gateway.
 
 Select the public subnet → **Actions → Edit subnet settings** → tick **Enable auto-assign public IPv4 address** → **Save**.
 
-![Actions – Edit subnet settings](images/04b-aws-networking-part-2/img-010.png)
+![Actions – Edit subnet settings](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/04b-aws-networking-part-2/img-010.png)
 
-![Enable auto-assign public IPv4](images/04b-aws-networking-part-2/img-011.png)
+![Enable auto-assign public IPv4](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/04b-aws-networking-part-2/img-011.png)
 
 **Private subnet:** create another subnet in a **different AZ** (e.g. `ap-south-1b`) with CIDR `192.168.0.128/25`.
 
-![Private subnet – name, AZ, CIDR](images/04b-aws-networking-part-2/img-012.png)
+![Private subnet – name, AZ, CIDR](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/04b-aws-networking-part-2/img-012.png)
 
-![Subnets created](images/04b-aws-networking-part-2/img-013.png)
+![Subnets created](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/04b-aws-networking-part-2/img-013.png)
 
 EC2 instances in the private subnet **don't need public IPv4 addresses**, so leave auto-assign off.
 
@@ -212,17 +212,17 @@ The IGW is **horizontally scaled, redundant and highly available** (AWS-managed)
 
 Go to **VPC → Internet gateways → Create internet gateway**, give it a name and create it.
 
-![Create internet gateway](images/04b-aws-networking-part-2/img-014.png)
+![Create internet gateway](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/04b-aws-networking-part-2/img-014.png)
 
-![Name and create](images/04b-aws-networking-part-2/img-015.png)
+![Name and create](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/04b-aws-networking-part-2/img-015.png)
 
 The new IGW is **Detached**. Click **Actions → Attach to VPC**:
 
-![Attach to VPC](images/04b-aws-networking-part-2/img-016.png)
+![Attach to VPC](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/04b-aws-networking-part-2/img-016.png)
 
 Select your VPC and click **Attach internet gateway**:
 
-![Select VPC and attach](images/04b-aws-networking-part-2/img-017.png)
+![Select VPC and attach](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/04b-aws-networking-part-2/img-017.png)
 
 ### Step 4 – NAT Gateway
 
@@ -242,13 +242,13 @@ Select your VPC and click **Attach internet gateway**:
 
 Go to **VPC → NAT gateways → Create NAT gateway**.
 
-![NAT gateways page](images/04b-aws-networking-part-2/img-018.png)
+![NAT gateways page](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/04b-aws-networking-part-2/img-018.png)
 
-![Create NAT gateway](images/04b-aws-networking-part-2/img-019.png)
+![Create NAT gateway](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/04b-aws-networking-part-2/img-019.png)
 
 Enter the details:
 
-![NAT gateway settings](images/04b-aws-networking-part-2/img-020.png)
+![NAT gateway settings](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/04b-aws-networking-part-2/img-020.png)
 
 - **Name:** e.g. `my-nat`
 - **Subnet:** choose the **PUBLIC subnet**. The NAT Gateway needs to talk to the Internet Gateway, so it must sit in a public subnet.
@@ -265,21 +265,21 @@ Enter the details:
 
 Go to **VPC → Route tables → Create route table**.
 
-![Create route table](images/04b-aws-networking-part-2/img-021.png)
+![Create route table](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/04b-aws-networking-part-2/img-021.png)
 
 Enter a name (e.g. `public-rt`), choose your VPC and click **Create route table**:
 
-![Name and VPC](images/04b-aws-networking-part-2/img-022.png)
+![Name and VPC](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/04b-aws-networking-part-2/img-022.png)
 
 Since this is the **public** route table, add a route to the **Internet Gateway**: **Routes → Edit routes**.
 
-![Route table – Edit routes](images/04b-aws-networking-part-2/img-023.png)
+![Route table – Edit routes](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/04b-aws-networking-part-2/img-023.png)
 
-![Edit routes](images/04b-aws-networking-part-2/img-024.png)
+![Edit routes](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/04b-aws-networking-part-2/img-024.png)
 
 Add `0.0.0.0/0` → **Target: Internet Gateway** (`igw-…`) → **Save**.
 
-![Add route 0.0.0.0/0 to IGW](images/04b-aws-networking-part-2/img-025.png)
+![Add route 0.0.0.0/0 to IGW](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/04b-aws-networking-part-2/img-025.png)
 
 | Destination | Target |
 |---|---|
@@ -288,11 +288,11 @@ Add `0.0.0.0/0` → **Target: Internet Gateway** (`igw-…`) → **Save**.
 
 Now connect this route table to the public subnet: **Actions → Edit subnet associations**.
 
-![Actions – Edit subnet associations](images/04b-aws-networking-part-2/img-026.png)
+![Actions – Edit subnet associations](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/04b-aws-networking-part-2/img-026.png)
 
 Select the **public subnet** and save:
 
-![Select public subnet](images/04b-aws-networking-part-2/img-027.png)
+![Select public subnet](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/04b-aws-networking-part-2/img-027.png)
 
 ✅ The public route table is set.
 
@@ -300,13 +300,13 @@ Select the **public subnet** and save:
 
 Now set up the **private** route table: **Create route table** → name (e.g. `private-rt`) → select the VPC.
 
-![Create private route table](images/04b-aws-networking-part-2/img-028.png)
+![Create private route table](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/04b-aws-networking-part-2/img-028.png)
 
 Because this table is for the **private subnet**, add a route to the **NAT Gateway**:
 
-![Edit routes – private](images/04b-aws-networking-part-2/img-029.png)
+![Edit routes – private](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/04b-aws-networking-part-2/img-029.png)
 
-![Add route 0.0.0.0/0 to NAT gateway](images/04b-aws-networking-part-2/img-030.png)
+![Add route 0.0.0.0/0 to NAT gateway](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/04b-aws-networking-part-2/img-030.png)
 
 | Destination | Target |
 |---|---|
@@ -315,9 +315,9 @@ Because this table is for the **private subnet**, add a route to the **NAT Gatew
 
 Associate this route table with the **private subnet**:
 
-![Edit subnet associations – private](images/04b-aws-networking-part-2/img-031.png)
+![Edit subnet associations – private](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/04b-aws-networking-part-2/img-031.png)
 
-![Private subnet associated](images/04b-aws-networking-part-2/img-032.png)
+![Private subnet associated](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/04b-aws-networking-part-2/img-032.png)
 
 ✅ **Done!**
 
@@ -325,9 +325,9 @@ Associate this route table with the **private subnet**:
 
 Go to **VPC → select your VPC → Resource map**. It shows the VPC, subnets, route tables and gateways, and how they're connected:
 
-![Your VPCs](images/04b-aws-networking-part-2/img-033.png)
+![Your VPCs](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/04b-aws-networking-part-2/img-033.png)
 
-![VPC resource map showing subnets, route tables, IGW and NAT](images/04b-aws-networking-part-2/img-034.png)
+![VPC resource map showing subnets, route tables, IGW and NAT](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/04b-aws-networking-part-2/img-034.png)
 
 ### Clean-up checklist (to avoid charges)
 

@@ -32,10 +32,10 @@
 
 | Problem | Solution |
 |---|---|
-| ![EC2 with fixed 200GB EBS disk](images/10a-aws-s3-part-1/diagram-001.png) | ![S3 bucket – virtually unlimited](images/10a-aws-s3-part-1/diagram-002.png) |
-| ![EC2 crashes, local disk data at risk](images/10a-aws-s3-part-1/diagram-003.png) | ![EC2 crashes but data in S3 is still safe](images/10a-aws-s3-part-1/diagram-004.png) |
-| ![3 EC2s each with own disk](images/10a-aws-s3-part-1/diagram-005.png) | ![3 EC2s read/write one shared S3 bucket](images/10a-aws-s3-part-1/diagram-006.png) |
-| ![All users download through EC2](images/10a-aws-s3-part-1/diagram-010.png) | ![Users download directly from S3](images/10a-aws-s3-part-1/diagram-009.png) |
+| ![EC2 with fixed 200GB EBS disk](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/10a-aws-s3-part-1/diagram-001.png) | ![S3 bucket – virtually unlimited](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/10a-aws-s3-part-1/diagram-002.png) |
+| ![EC2 crashes, local disk data at risk](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/10a-aws-s3-part-1/diagram-003.png) | ![EC2 crashes but data in S3 is still safe](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/10a-aws-s3-part-1/diagram-004.png) |
+| ![3 EC2s each with own disk](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/10a-aws-s3-part-1/diagram-005.png) | ![3 EC2s read/write one shared S3 bucket](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/10a-aws-s3-part-1/diagram-006.png) |
+| ![All users download through EC2](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/10a-aws-s3-part-1/diagram-010.png) | ![Users download directly from S3](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/10a-aws-s3-part-1/diagram-009.png) |
 
 > S3 is used for user uploads (images, videos, documents), static website hosting, backups, logs, data lakes, ML datasets, build artefacts, and more.
 
@@ -66,7 +66,7 @@ AWS Region: Mumbai
 - **Bucket names must be globally unique** (across all AWS accounts), but the bucket's data is stored **in the Region you choose**.
 - When creating a bucket you set its **boundaries**: Region, permissions, replication configuration, versioning, encryption, etc.
 
-![S3 with buckets myapp-photos and myapp-videos; bucket settings: region, permissions, replication, versioning, encryption](images/10a-aws-s3-part-1/diagram-011.png)
+![S3 with buckets myapp-photos and myapp-videos; bucket settings: region, permissions, replication, versioning, encryption](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/10a-aws-s3-part-1/diagram-011.png)
 
 **Bucket naming rules (short version):** 3–63 characters, lowercase letters, numbers, hyphens and dots; must start and end with a letter or number; can't look like an IP address.
 
@@ -76,21 +76,21 @@ AWS Region: Mumbai
 
 **General configuration:** the **Region** the bucket will live in, the bucket type (**General purpose**) and the **bucket name**:
 
-![Create bucket – region, general purpose, bucket name](images/10a-aws-s3-part-1/img-001.png)
+![Create bucket – region, general purpose, bucket name](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/10a-aws-s3-part-1/img-001.png)
 
 **Object Ownership & Block Public Access:** these control **who can read and write**. Keep **ACLs disabled** and **Block all public access** turned on (the secure defaults). S3 security and access control are covered in [Part 3](10c-aws-s3-part-3.md) and [Part 4](10d-aws-s3-part-4.md).
 
-![Object ownership – ACLs disabled; Block all public access](images/10a-aws-s3-part-1/img-002.png)
+![Object ownership – ACLs disabled; Block all public access](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/10a-aws-s3-part-1/img-002.png)
 
 **Bucket Versioning:** do you allow **different versions of the same object**?
 
-![Bucket versioning – disable/enable, tags](images/10a-aws-s3-part-1/img-003.png)
+![Bucket versioning – disable/enable, tags](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/10a-aws-s3-part-1/img-003.png)
 
 If versioning is enabled and you upload the key `users/101/profile.jpg` three times, S3 keeps **three objects**: V1, V2 and V3. When fetching, you can **ask for a specific version**. This protects against accidental overwrites and deletes.
 
 **Default encryption:** objects are encrypted at rest (SSE-S3 by default). Then click **Create bucket**.
 
-![Default encryption SSE-S3, bucket key, Create bucket](images/10a-aws-s3-part-1/img-004.png)
+![Default encryption SSE-S3, bucket key, Create bucket](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/10a-aws-s3-part-1/img-004.png)
 
 ---
 
@@ -111,7 +111,7 @@ An object consists of:
 | **Version ID** *(if versioning is enabled)* | With versioning on (off by default), uploading a file with an existing key **keeps both** the old and the new object, each with its own version ID |
 | **Data bytes** | The actual content: jpg, mp4, pdf, … (up to **5 TB** per object) |
 
-![Object anatomy: bucket name, key, metadata, version, data bytes](images/10a-aws-s3-part-1/diagram-012.png)
+![Object anatomy: bucket name, key, metadata, version, data bytes](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/10a-aws-s3-part-1/diagram-012.png)
 
 Every object has a URL like `https://<bucket>.s3.<region>.amazonaws.com/<key>` and an ARN like `arn:aws:s3:::<bucket>/<key>`.
 
@@ -129,11 +129,11 @@ Think of each object as being managed in **two layers**:
 |---|---|
 | The **actual data** (png, mp4, pdf, …) is **divided into small fragments** and **distributed across multiple AZs** in the Region. Simplified example: data `ABC` → `A` on AZ-1 storage, `B` on AZ-2, `C` on AZ-3. | Something like a **distributed key-value store**. **Key** = **bucket name + object key**, unique across the globe. **Value** = metadata, version and **pointer(s)** to where the fragments physically live. |
 
-![Each object managed in 2 layers: physical layer (fragments across AZs) and index layer](images/10a-aws-s3-part-1/diagram-014.png)
+![Each object managed in 2 layers: physical layer (fragments across AZs) and index layer](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/10a-aws-s3-part-1/diagram-014.png)
 
 Using **distributed partitioning** (similar in principle to **consistent hashing**, where keys are placed on a ring and each server owns a range of keys), S3 can quickly locate the **value** for a given *bucket + key*. The value then tells the storage layer where to fetch the object's actual data.
 
-![Consistent-hashing style ring: keys K1–K15 mapped to servers](images/10a-aws-s3-part-1/diagram-016.png)
+![Consistent-hashing style ring: keys K1–K15 mapped to servers](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/10a-aws-s3-part-1/diagram-016.png)
 
 ```
 GET  bucket=myapp-prod, key=users/101/profile.jpg
@@ -149,7 +149,7 @@ GET  bucket=myapp-prod, key=users/101/profile.jpg
 
 Data is split into pieces spread across AZs. **What if the disk in one AZ fails?**
 
-![Data A, B, C across 3 AZs; AZ-1 disk fails](images/10a-aws-s3-part-1/diagram-018.png)
+![Data A, B, C across 3 AZs; AZ-1 disk fails](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/10a-aws-s3-part-1/diagram-018.png)
 
 ### Option 1: replication (simple, but wasteful)
 
@@ -191,7 +191,7 @@ Formula:   P1 = A + B + C
 
 Different data has different access patterns. S3 offers **storage classes** that trade **storage cost** against **retrieval cost and latency**:
 
-![Storage classes from frequent access/high cost to rarely accessed/low cost](images/10a-aws-s3-part-1/diagram-019.png)
+![Storage classes from frequent access/high cost to rarely accessed/low cost](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/10a-aws-s3-part-1/diagram-019.png)
 
 | Storage class | When to use | Retrieval latency | Notes |
 |---|---|---|---|

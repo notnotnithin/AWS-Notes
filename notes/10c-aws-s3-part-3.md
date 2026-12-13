@@ -37,13 +37,13 @@ This part uses the same setup.
 
 **Bucket:** `conceptsbyshrayansh-demo` (ARN `arn:aws:s3:::conceptsbyshrayansh-demo`) in `ap-south-1`.
 
-![Bucket conceptsbyshrayansh-demo in ap-south-1](images/10c-aws-s3-part-3/img-002.png)
+![Bucket conceptsbyshrayansh-demo in ap-south-1](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/10c-aws-s3-part-3/img-002.png)
 
 **IAM user** `S3-DEMO-USER` with an inline policy:
 
-![S3-DEMO-USER with inline policy demoBucketAccess](images/10c-aws-s3-part-3/img-003.png)
+![S3-DEMO-USER with inline policy demoBucketAccess](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/10c-aws-s3-part-3/img-003.png)
 
-![Policy: ListAllMyBuckets on *, and s3:* on the bucket and its objects](images/10c-aws-s3-part-3/img-004.png)
+![Policy: ListAllMyBuckets on *, and s3:* on the bucket and its objects](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/10c-aws-s3-part-3/img-004.png)
 
 ```json
 {
@@ -190,7 +190,7 @@ x-amz-date: 20260930T102200Z
 q3 numbers                                                     ← body
 ```
 
-![Postman – upload text returns key, eTag, versionId](images/10c-aws-s3-part-3/img-005.png)
+![Postman – upload text returns key, eTag, versionId](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/10c-aws-s3-part-3/img-005.png)
 
 ### ETag
 
@@ -305,7 +305,7 @@ PHASE 3: FINISH
    AbortMultipartUpload(uploadId) → cancel and delete the uploaded parts
 ```
 
-![Multipart upload flow: UploadPart in parallel, ListMultipartUploads and ListParts on issue](images/10c-aws-s3-part-3/diagram-012.png)
+![Multipart upload flow: UploadPart in parallel, ListMultipartUploads and ListParts on issue](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/10c-aws-s3-part-3/diagram-012.png)
 
 > ⚠️ **Notes**
 > 1. **Until you call Complete, the file doesn't exist.** A half-uploaded video can't be downloaded or listed as a normal object.

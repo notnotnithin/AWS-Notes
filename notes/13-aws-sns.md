@@ -42,7 +42,7 @@ if (condition3) send → queue1 and queue2
 ...
 ```
 
-![Application with conditional send logic to 3 queues](images/13-aws-sns/diagram-004.png)
+![Application with conditional send logic to 3 queues](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/13-aws-sns/diagram-004.png)
 
 The producer becomes **tightly coupled** to every consumer.
 
@@ -86,7 +86,7 @@ Producer          SNS topic                     Subscribers
    Each queue keeps its own copy until its own worker reads it.
 ```
 
-![Sequence: producer publishes → SNS pushes a copy to billing and shipping queues](images/13-aws-sns/diagram-006.png)
+![Sequence: producer publishes → SNS pushes a copy to billing and shipping queues](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/13-aws-sns/diagram-006.png)
 
 > **SNS pushes** to subscribers (unlike SQS, where consumers **pull**). SNS **doesn't store** messages for later reading. Pairing SNS with SQS queues gives each consumer a **durable buffer** of its own.
 
@@ -111,7 +111,7 @@ SNS topic tries to publish to a subscriber
   put the message in THAT subscriber's DLQ (an SQS queue)
 ```
 
-![Flow: retry policy then subscription DLQ or discard](images/13-aws-sns/diagram-007.png)
+![Flow: retry policy then subscription DLQ or discard](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/13-aws-sns/diagram-007.png)
 
 > ⚠️ **This DLQ isn't the same as an SQS DLQ:**
 > - **SQS DLQ:** the message lands there when a **worker can't process** it ([12 · SQS](12-aws-sqs.md#5-poison-messages--dead-letter-queue-dlq)).
@@ -140,7 +140,7 @@ Publish order (attribute type = digital)
    → Shipping: NOT pushed (filter doesn't match) ❌
 ```
 
-![Sequence: physical order goes to both, digital order only to billing](images/13-aws-sns/diagram-008.png)
+![Sequence: physical order goes to both, digital order only to billing](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/13-aws-sns/diagram-008.png)
 
 ### Filter policy syntax
 
@@ -215,33 +215,33 @@ Spring Boot app ──► SNS FIFO topic Conceptsbyshrayansh-order-events.fifo �
 
 As covered in [12 · SQS](12-aws-sqs.md#aws-console-setup), create `Conceptsbyshrayansh-billing-queue`, `Conceptsbyshrayansh-shipping-queue` and `Conceptsbyshrayansh-billing-queue.fifo`:
 
-![SQS queues list](images/13-aws-sns/img-002.png)
+![SQS queues list](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/13-aws-sns/img-002.png)
 
 ### Step 2 – Create a Standard topic
 
 **SNS → Topics → Create topic** → type **Standard** → name `Conceptsbyshrayansh-order-events` → leave everything else as default → **Create topic**.
 
-![Create topic – Standard, name](images/13-aws-sns/img-003.png)
+![Create topic – Standard, name](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/13-aws-sns/img-003.png)
 
-![Topic created](images/13-aws-sns/img-004.png)
+![Topic created](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/13-aws-sns/img-004.png)
 
 ### Step 3 – Subscribe the queues to the topic
 
 **SQS → choose the queue (`Conceptsbyshrayansh-billing-queue`) → SNS subscriptions → Subscribe to Amazon SNS topic** → select the topic → **Save**.
 
-![Queue – SNS subscriptions tab](images/13-aws-sns/img-005.png)
+![Queue – SNS subscriptions tab](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/13-aws-sns/img-005.png)
 
-![Subscribe to Amazon SNS topic](images/13-aws-sns/img-006.png)
+![Subscribe to Amazon SNS topic](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/13-aws-sns/img-006.png)
 
-![Select the topic ARN and save](images/13-aws-sns/img-007.png)
+![Select the topic ARN and save](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/13-aws-sns/img-007.png)
 
 Do the same for `Conceptsbyshrayansh-shipping-queue`:
 
-![Shipping queue subscribed](images/13-aws-sns/img-008.png)
+![Shipping queue subscribed](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/13-aws-sns/img-008.png)
 
 **Check the SQS queue's access policy.** Subscribing from the SQS console **automatically adds a statement** giving **this specific SNS topic** permission to send messages to the queue:
 
-![Queue access policy – allows SNS topic to SendMessage](images/13-aws-sns/img-009.png)
+![Queue access policy – allows SNS topic to SendMessage](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/13-aws-sns/img-009.png)
 
 ```json
 {
@@ -266,9 +266,9 @@ Do the same for `Conceptsbyshrayansh-shipping-queue`:
 
 **SNS → Topics → choose the topic → Subscriptions → choose the shipping subscription**:
 
-![Topic subscriptions list](images/13-aws-sns/img-010.png)
+![Topic subscriptions list](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/13-aws-sns/img-010.png)
 
-![Subscription details – no filter policy configured](images/13-aws-sns/img-011.png)
+![Subscription details – no filter policy configured](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/13-aws-sns/img-011.png)
 
 **Edit → Subscription filter policy → turn it on** → scope **Message attributes** → JSON `{"type": ["physical"]}` → **Save**:
 
@@ -295,7 +295,7 @@ Do the same for `Conceptsbyshrayansh-shipping-queue`:
 
 Attach **`AmazonSNSFullAccess`** to the IAM user (demo):
 
-![IAM user with AmazonSNSFullAccess](images/13-aws-sns/img-013.png)
+![IAM user with AmazonSNSFullAccess](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/13-aws-sns/img-013.png)
 
 Or a least-privilege inline policy:
 

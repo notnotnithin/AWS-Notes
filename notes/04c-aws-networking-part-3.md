@@ -23,7 +23,7 @@ In [Part 2](04b-aws-networking-part-2.md) you built a VPC with a public and a pr
 - A **NACL** guards each **subnet** (pink bars in the diagram).
 - A **Security Group** guards each **instance**, e.g. the EC2 in the private subnet (yellow bar).
 
-![VPC architecture with NACL on each subnet and a Security Group on the EC2 instance](images/04c-aws-networking-part-3/diagram-001.png)
+![VPC architecture with NACL on each subnet and a Security Group on the EC2 instance](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/04c-aws-networking-part-3/diagram-001.png)
 
 ```
 Internet ──► IGW ──► [ NACL ] ──► Subnet ──► [ Security Group ] ──► EC2
@@ -31,7 +31,7 @@ Internet ──► IGW ──► [ NACL ] ──► Subnet ──► [ Security 
             Both must allow the packet, or it's dropped.
 ```
 
-![Internet → NACL → Subnet → Security Group → EC2: both should allow the packet](images/04c-aws-networking-part-3/diagram-002.png)
+![Internet → NACL → Subnet → Security Group → EC2: both should allow the packet](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/04c-aws-networking-part-3/diagram-002.png)
 
 ---
 
@@ -91,7 +91,7 @@ Rule 90 is checked before rule 100, so the bad actor is blocked even though rule
 
 For a **future EC2 instance in the private subnet** calling the internet, a packet passes through these checks:
 
-![Outgoing and incoming path through SG and NACL rules](images/04c-aws-networking-part-3/diagram-003.png)
+![Outgoing and incoming path through SG and NACL rules](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/04c-aws-networking-part-3/diagram-003.png)
 
 | Request (going out) | Response (coming back) |
 |---|---|
@@ -112,7 +112,7 @@ Because NACLs are stateless, each NACL is checked in **both directions** on both
 
 Go to **VPC → Security → Security groups** (also available under EC2 → Network & Security).
 
-![VPC dashboard – Security groups and Network ACLs in the left menu](images/04c-aws-networking-part-3/img-001.png)
+![VPC dashboard – Security groups and Network ACLs in the left menu](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/04c-aws-networking-part-3/img-001.png)
 
 Click **Create security group** and fill in:
 
@@ -122,15 +122,15 @@ Click **Create security group** and fill in:
 - **Inbound rules:** leave **empty** → **no incoming connection is allowed**
 - **Outbound rules:** allow **HTTPS (443)** to `0.0.0.0/0` → the instance can make HTTPS calls out (e.g. download packages via the NAT)
 
-![Create security group – name, VPC, no inbound, outbound HTTPS](images/04c-aws-networking-part-3/img-002.png)
+![Create security group – name, VPC, no inbound, outbound HTTPS](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/04c-aws-networking-part-3/img-002.png)
 
 Now, when you **launch an EC2 instance**, select this security group:
 
-![Launch an instance](images/04c-aws-networking-part-3/img-003.png)
+![Launch an instance](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/04c-aws-networking-part-3/img-003.png)
 
 Under **Network settings → Edit**: select **your VPC**, the **subnet**, then **Select existing security group** → choose `private-sg-ec2`.
 
-![Network settings – select VPC, subnet and existing security group](images/04c-aws-networking-part-3/img-004.png)
+![Network settings – select VPC, subnet and existing security group](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/04c-aws-networking-part-3/img-004.png)
 
 ---
 
@@ -138,31 +138,31 @@ Under **Network settings → Edit**: select **your VPC**, the **subnet**, then *
 
 Go to **VPC → Security → Network ACLs → Create network ACL**. Set a **name** (e.g. `private-subnet-NACL`), select the **VPC**, and create it.
 
-![Create network ACL](images/04c-aws-networking-part-3/img-005.png)
+![Create network ACL](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/04c-aws-networking-part-3/img-005.png)
 
 A new NACL **denies all** inbound and outbound traffic by default (only the `*` deny rule exists):
 
-![New NACL – inbound rules: only * Deny](images/04c-aws-networking-part-3/img-006.png)
+![New NACL – inbound rules: only * Deny](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/04c-aws-networking-part-3/img-006.png)
 
 **Set inbound rules:** **Edit inbound rules → Add new rule**, e.g. rule `100`, **All traffic**, source `0.0.0.0/0`, **Allow**. This allows all traffic, for learning purposes.
 
-![Edit inbound rules – rule 100 allow all](images/04c-aws-networking-part-3/img-007.png)
+![Edit inbound rules – rule 100 allow all](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/04c-aws-networking-part-3/img-007.png)
 
 **Set outbound rules:** do the same on the outbound side (e.g. rule `200`, All traffic, `0.0.0.0/0`, Allow).
 
-![Outbound rules – default deny](images/04c-aws-networking-part-3/img-008.png)
+![Outbound rules – default deny](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/04c-aws-networking-part-3/img-008.png)
 
-![Edit outbound rules – allow all](images/04c-aws-networking-part-3/img-009.png)
+![Edit outbound rules – allow all](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/04c-aws-networking-part-3/img-009.png)
 
 > ⚠️ "Allow all" is fine for practice, but in production you'd tighten NACL rules (specific ports plus the ephemeral range) or leave the NACL open and rely mainly on Security Groups.
 
 **Associate the NACL with a subnet:** **Actions → Edit subnet associations**:
 
-![Actions – Edit subnet associations](images/04c-aws-networking-part-3/img-010.png)
+![Actions – Edit subnet associations](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/04c-aws-networking-part-3/img-010.png)
 
 Select the **private subnet** and save. A subnet can have only one NACL, so this replaces the default NACL for that subnet.
 
-![Select private-subnet-1b and save](images/04c-aws-networking-part-3/img-011.png)
+![Select private-subnet-1b and save](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/04c-aws-networking-part-3/img-011.png)
 
 ---
 

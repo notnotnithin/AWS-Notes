@@ -28,7 +28,7 @@ User ──Upload 5 GB──► Our Server ──Upload 5 GB──► S3
 User ◄─Download 5 GB── Our Server ◄─Download 5 GB── S3
 ```
 
-![User → Our server → S3 for both upload and download of a 5 GB file](images/10d-aws-s3-part-4/diagram-003.png)
+![User → Our server → S3 for both upload and download of a 5 GB file](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/10d-aws-s3-part-4/diagram-003.png)
 
 This is the **proxy approach**: your server is a **middleman for every byte**. It's simple and works well for **small files**, but for real applications with videos, photos and documents **it hurts**:
 
@@ -260,7 +260,7 @@ public class PresignedController {
 
 Call `GET /api/presigned-upload?key=testfile.mp4`:
 
-![Postman – GET presigned-upload?key=testfile.mp4](images/10d-aws-s3-part-4/img-002.png)
+![Postman – GET presigned-upload?key=testfile.mp4](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/10d-aws-s3-part-4/img-002.png)
 
 Output (access key ID replaced with a placeholder):
 
@@ -278,11 +278,11 @@ https://conceptsbyshrayansh-demo.s3.ap-south-1.amazonaws.com/testfile.mp4
 
 Use the presigned URL with **`PUT`** and attach the file as the **binary body**:
 
-![Postman – PUT to presigned URL with binary body testfile.mp4 → 200 OK](images/10d-aws-s3-part-4/img-003.png)
+![Postman – PUT to presigned URL with binary body testfile.mp4 → 200 OK](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/10d-aws-s3-part-4/img-003.png)
 
 The file appears in the bucket, and your server never touched the bytes:
 
-![Bucket shows testfile.mp4](images/10d-aws-s3-part-4/img-004.png)
+![Bucket shows testfile.mp4](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/10d-aws-s3-part-4/img-004.png)
 
 Equivalent with `curl`:
 

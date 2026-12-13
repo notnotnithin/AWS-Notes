@@ -165,7 +165,7 @@ Popular CaaS technologies:
 
 Containers run *inside* virtual machines, which themselves run on a physical server:
 
-![Physical server running EC2 VMs that each run containers](images/01-aws-account-setup/diagram-006.png)
+![Physical server running EC2 VMs that each run containers](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/01-aws-account-setup/diagram-006.png)
 
 ### Who does what in CaaS?
 

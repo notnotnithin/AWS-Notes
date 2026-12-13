@@ -34,7 +34,7 @@ Each EC2 instance behaves like an **independent computer** where you can:
 
 Under the hood, one **physical server** (CPU, RAM, SSD) runs a **hypervisor (AWS Nitro)**, which carves the hardware into many isolated VMs, each with its own OS and size:
 
-![Physical server → AWS Nitro hypervisor → EC2-1 (Ubuntu, 2 vCPU, 4 GB), EC2-2 (Windows, 4 vCPU, 8 GB), EC2-3 (Amazon Linux, 8 vCPU, 16 GB)](images/06-aws-ec2/diagram-001.png)
+![Physical server → AWS Nitro hypervisor → EC2-1 (Ubuntu, 2 vCPU, 4 GB), EC2-2 (Windows, 4 vCPU, 8 GB), EC2-3 (Amazon Linux, 8 vCPU, 16 GB)](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/06-aws-ec2/diagram-001.png)
 
 EC2 is the classic **IaaS** service (see [01 · Service Models](01-aws-account-setup.md#iaas--infrastructure-as-a-service)).
 
@@ -55,7 +55,7 @@ When you click **Launch instance**, you choose:
 
 > A **pre-configured template** used to launch EC2 instances.
 
-![Launch an instance – Application and OS Images (AMI)](images/06-aws-ec2/img-001.png)
+![Launch an instance – Application and OS Images (AMI)](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/06-aws-ec2/img-001.png)
 
 Think of it this way: without an AMI, it's like buying a **laptop with no OS installed**. The hardware exists, but there's nothing to boot, so you can't use it.
 
@@ -89,7 +89,7 @@ AMI sources:
 
 Choose the **server size** (vCPU, RAM, network):
 
-![Instance type – t3.micro, 2 vCPU, 1 GiB memory, free tier eligible](images/06-aws-ec2/img-002.png)
+![Instance type – t3.micro, 2 vCPU, 1 GiB memory, free tier eligible](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/06-aws-ec2/img-002.png)
 
 **Naming:** `t3.micro` → **family** `t` + **generation** `3` + **size** `micro`. (Extra letters may follow the generation: `g` = Graviton/ARM, e.g. `m7g`; `a` = AMD; `i` = Intel; `n` = extra networking; `d` = local NVMe disk.)
 
@@ -106,7 +106,7 @@ Choose the **server size** (vCPU, RAM, network):
 
 #### What is a vCPU?
 
-![4-core CPU, each core with 2 hardware threads = 8 vCPUs](images/06-aws-ec2/diagram-003.png)
+![4-core CPU, each core with 2 hardware threads = 8 vCPUs](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/06-aws-ec2/diagram-003.png)
 
 - Suppose the physical CPU has **4 cores**, and each core runs **2 hardware threads** (hyper-threading).
 - That gives **8 vCPUs** in total: **1 vCPU = 1 hardware thread**.
@@ -118,9 +118,9 @@ Choose the **server size** (vCPU, RAM, network):
 
 An **SSH key pair** lets you **securely log in to EC2 without a password**.
 
-![Key pair (login) – select or create new key pair](images/06-aws-ec2/img-003.png)
+![Key pair (login) – select or create new key pair](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/06-aws-ec2/img-003.png)
 
-![Create key pair – name, RSA/ED25519, .pem/.ppk](images/06-aws-ec2/img-004.png)
+![Create key pair – name, RSA/ED25519, .pem/.ppk](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/06-aws-ec2/img-004.png)
 
 - **Private key (`.pem`)**: **downloaded to your machine** (only once, so keep it safe). Use `.ppk` if you use PuTTY on Windows.
 - **Public key**: **stored inside the EC2 instance** in `~/.ssh/authorized_keys`.
@@ -137,7 +137,7 @@ An **SSH key pair** lets you **securely log in to EC2 without a password**.
 
 You've already covered **VPC and subnets** ([Networking Part 2](04b-aws-networking-part-2.md)) and **security groups** ([Part 3](04c-aws-networking-part-3.md)).
 
-![Network settings – VPC, subnet, auto-assign public IP, security group](images/06-aws-ec2/img-005.png)
+![Network settings – VPC, subnet, auto-assign public IP, security group](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/06-aws-ec2/img-005.png)
 
 - **An EC2 instance is created inside a particular subnet**, either public or private.
 - **Auto-assign public IP:** enable it if you want to reach the instance from the internet.
@@ -145,7 +145,7 @@ You've already covered **VPC and subnets** ([Networking Part 2](04b-aws-networki
 
 ### 5. Storage – EBS volume and file system
 
-![Configure storage – 8 GiB gp3 root volume, file systems options](images/06-aws-ec2/img-006.png)
+![Configure storage – 8 GiB gp3 root volume, file systems options](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/06-aws-ec2/img-006.png)
 
 | | What it is |
 |---|---|
@@ -154,7 +154,7 @@ You've already covered **VPC and subnets** ([Networking Part 2](04b-aws-networki
 
 **That's everything you need to create an EC2 instance.** Click **Launch instance**:
 
-![Instances list – myec2 running, t3.micro, public IPv4 shown](images/06-aws-ec2/img-007.png)
+![Instances list – myec2 running, t3.micro, public IPv4 shown](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/06-aws-ec2/img-007.png)
 
 ---
 
@@ -177,7 +177,7 @@ ssh -i ~/.ssh/my-ec2-key.pem ec2-user@<EC2-public-IP>
 ssh -i ~/.ssh/my-ec2-key.pem ec2-user@13.232.14.79
 ```
 
-![SSH login to Amazon Linux 2023](images/06-aws-ec2/img-008.png)
+![SSH login to Amazon Linux 2023](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/06-aws-ec2/img-008.png)
 
 ### B. Install Java 17
 
@@ -189,7 +189,7 @@ sudo yum install -y java-17-amazon-corretto-devel     # (dnf also works on Amazo
 java -version
 ```
 
-![java -version shows Corretto 17](images/06-aws-ec2/img-009.png)
+![java -version shows Corretto 17](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/06-aws-ec2/img-009.png)
 
 ### C. Build the Spring Boot JAR (on your laptop)
 
@@ -210,7 +210,7 @@ mvn clean package
 # The JAR is created in the target/ folder, e.g. target/demo-0.0.1-SNAPSHOT.jar
 ```
 
-![mvn clean package – BUILD SUCCESS, jar in target folder](images/06-aws-ec2/img-010.png)
+![mvn clean package – BUILD SUCCESS, jar in target folder](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/06-aws-ec2/img-010.png)
 
 ### D. Upload the JAR to EC2
 
@@ -221,7 +221,7 @@ scp -i ~/.ssh/my-ec2-key.pem \
     ec2-user@13.232.14.79:/home/ec2-user/
 ```
 
-![scp upload 100%](images/06-aws-ec2/img-011.png)
+![scp upload 100%](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/06-aws-ec2/img-011.png)
 
 ### E. Run the app
 
@@ -229,7 +229,7 @@ scp -i ~/.ssh/my-ec2-key.pem \
 java -jar demo-0.0.1-SNAPSHOT.jar
 ```
 
-![Spring Boot started on port 8080](images/06-aws-ec2/img-012.png)
+![Spring Boot started on port 8080](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/06-aws-ec2/img-012.png)
 
 ### F. Test it, and fix the security group
 
@@ -237,21 +237,21 @@ java -jar demo-0.0.1-SNAPSHOT.jar
 curl http://13.232.14.79:8080/
 ```
 
-![curl hangs – cannot connect](images/06-aws-ec2/img-013.png)
+![curl hangs – cannot connect](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/06-aws-ec2/img-013.png)
 
 **You can't connect to the server. Why?** You're hitting port **8080**, so check the **security group's inbound rules**. Currently only **22 (SSH)** and **80 (HTTP)** are allowed, and **8080 isn't**:
 
-![Security group inbound rules – only 80 and 22](images/06-aws-ec2/img-014.png)
+![Security group inbound rules – only 80 and 22](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/06-aws-ec2/img-014.png)
 
 **Update the inbound rules:** add **Custom TCP, port 8080, source `0.0.0.0/0`** (or your IP):
 
-![Inbound rules now include 8080](images/06-aws-ec2/img-015.png)
+![Inbound rules now include 8080](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/06-aws-ec2/img-015.png)
 
 Test again:
 
-![curl returns 'Hi all - from shrayansh'](images/06-aws-ec2/img-016.png)
+![curl returns 'Hi all - from shrayansh'](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/06-aws-ec2/img-016.png)
 
-![Browser shows the response on port 8080](images/06-aws-ec2/img-017.png)
+![Browser shows the response on port 8080](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/06-aws-ec2/img-017.png)
 
 ✅ The app is reachable.
 

@@ -23,7 +23,7 @@
 
 The same infrastructure you built **manually** in [Networking Part 2](04b-aws-networking-part-2.md), this time written as code:
 
-![Target architecture: VPC, public subnet with NAT GW, private subnet with EC2, IGW, route tables](images/05b-terraform-part-2/img-001.png)
+![Target architecture: VPC, public subnet with NAT GW, private subnet with EC2, IGW, route tables](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/05b-terraform-part-2/img-001.png)
 
 - VPC `192.168.0.0/23`
 - Public subnet `192.168.0.0/25` in AZ-1a (with auto-assign public IP)
@@ -120,7 +120,7 @@ variable "az_1b" {
 
 **Manually**, you went to VPC → Create VPC → *VPC only* → name → CIDR `192.168.0.0/23`:
 
-![Manual VPC creation recap](images/05b-terraform-part-2/img-002.png)
+![Manual VPC creation recap](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/05b-terraform-part-2/img-002.png)
 
 **In Terraform – `vpc.tf`:**
 
@@ -143,9 +143,9 @@ resource "aws_vpc" "main" {
 
 **Manually**, you created the subnet in the VPC (name, AZ, CIDR), then enabled **auto-assign public IPv4** for the public one:
 
-![Manual subnet creation recap](images/05b-terraform-part-2/img-004.png)
+![Manual subnet creation recap](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/05b-terraform-part-2/img-004.png)
 
-![Manual: enable auto-assign public IPv4](images/05b-terraform-part-2/img-005.png)
+![Manual: enable auto-assign public IPv4](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/05b-terraform-part-2/img-005.png)
 
 **In Terraform – `subnet.tf`:**
 
@@ -183,7 +183,7 @@ resource "aws_subnet" "private_1b" {
 
 **Manually:** create the IGW, then **Attach to VPC**:
 
-![Manual IGW creation and attach recap](images/05b-terraform-part-2/img-006.png)
+![Manual IGW creation and attach recap](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/05b-terraform-part-2/img-006.png)
 
 **In Terraform – `internet-gateway.tf`:**
 
@@ -203,7 +203,7 @@ resource "aws_internet_gateway" "main" {
 
 **Manually:** you named it, placed it in the **public subnet** and **allocated an Elastic IP**:
 
-![Manual NAT Gateway settings recap](images/05b-terraform-part-2/img-007.png)
+![Manual NAT Gateway settings recap](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/05b-terraform-part-2/img-007.png)
 
 **In Terraform – `nat-gateway.tf`:**
 
@@ -237,13 +237,13 @@ resource "aws_nat_gateway" "main" {
 - **Public route table:** (1) add the internet gateway route, (2) associate it with the public subnet.
 - **Private route table:** (1) add the NAT gateway route, (2) associate it with the private subnet.
 
-![Manual: public route table – add IGW route](images/05b-terraform-part-2/img-009.png)
+![Manual: public route table – add IGW route](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/05b-terraform-part-2/img-009.png)
 
-![Manual: public route table – subnet association](images/05b-terraform-part-2/img-008.png)
+![Manual: public route table – subnet association](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/05b-terraform-part-2/img-008.png)
 
-![Manual: private route table – add NAT route](images/05b-terraform-part-2/img-011.png)
+![Manual: private route table – add NAT route](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/05b-terraform-part-2/img-011.png)
 
-![Manual: private route table – subnet association](images/05b-terraform-part-2/img-010.png)
+![Manual: private route table – subnet association](https://raw.githubusercontent.com/notnotnithin/AWS-Notes/main/notes/images/05b-terraform-part-2/img-010.png)
 
 **In Terraform, three resource types do this job:**
 
